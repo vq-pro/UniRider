@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.mockito.BDDMockito.doNothing
 import org.mockito.BDDMockito.given
-import org.mockito.InjectMocks
 import org.mockito.Mock
 import org.mockito.Mockito.doReturn
 import org.mockito.Mockito.lenient
@@ -56,78 +55,80 @@ import quebec.virtualite.unirider.views.BaseFragment.Companion.wheel
 @ExtendWith(MockitoExtension::class)
 class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
 {
-    private val INVALID_KM = null
-    private val INVALID_VOLTAGE_ACTUAL = null
+    val INVALID_KM = null
+    val INVALID_VOLTAGE_ACTUAL = null
 
-    private val INITIAL_WHEEL = S18_1_DISCONNECTED
+    val INITIAL_WHEEL = S18_1_DISCONNECTED
 
-    @InjectMocks
     @Spy
-    private lateinit var fragment: WheelViewFragment
+    lateinit var fragment: WheelViewFragment
 
     @Mock
-    private lateinit var mockedButtonCharge: Button
+    lateinit var mockedButtonCharge: Button
 
     @Mock
-    private lateinit var mockedButtonConnect: Button
+    lateinit var mockedButtonConnect: Button
 
     @Mock
-    private lateinit var mockedButtonEdit: Button
+    lateinit var mockedButtonEdit: Button
 
     @Mock
-    private lateinit var mockedCalculatorService: CalculatorService
+    lateinit var mockedCalculatorService: CalculatorService
 
     @Mock
-    private lateinit var mockedEditKm: EditText
+    lateinit var mockedEditKm: EditText
 
     @Mock
-    private lateinit var mockedEditVoltageActual: EditText
+    lateinit var mockedEditVoltageActual: EditText
 
     @Mock
-    private lateinit var mockedLabelBattery: TextView
+    lateinit var mockedLabelBattery: TextView
 
     @Mock
-    private lateinit var mockedLabelBtName: TextView
+    lateinit var mockedLabelBtName: TextView
 
     @Mock
-    private lateinit var mockedLabelCharge: TextView
+    lateinit var mockedLabelCharge: TextView
 
     @Mock
-    private lateinit var mockedLabelRemainingRange: TextView
+    lateinit var mockedLabelRemainingRange: TextView
 
     @Mock
-    private lateinit var mockedLabelTotalRange: TextView
+    lateinit var mockedLabelTotalRange: TextView
 
     @Mock
-    private lateinit var mockedTextBattery: TextView
+    lateinit var mockedTextBattery: TextView
 
     @Mock
-    private lateinit var mockedTextBtAddr: TextView
+    lateinit var mockedTextBtAddr: TextView
 
     @Mock
-    private lateinit var mockedTextBtName: TextView
+    lateinit var mockedTextBtName: TextView
 
     @Mock
-    private lateinit var mockedTextCharge: TextView
+    lateinit var mockedTextCharge: TextView
 
     @Mock
-    private lateinit var mockedTextMileage: TextView
+    lateinit var mockedTextMileage: TextView
 
     @Mock
-    private lateinit var mockedTextName: TextView
+    lateinit var mockedTextName: TextView
 
     @Mock
-    private lateinit var mockedTextRemainingRange: TextView
+    lateinit var mockedTextRemainingRange: TextView
 
     @Mock
-    private lateinit var mockedTextTotalRange: TextView
+    lateinit var mockedTextTotalRange: TextView
 
     @Mock
-    private lateinit var mockedTextVoltageInitial: TextView
+    lateinit var mockedTextVoltageInitial: TextView
 
     @BeforeEach
     fun before()
     {
+        injectMocks()
+        injectCommons(fragment)
+
         wheel = INITIAL_WHEEL
 
         mockExternal()
@@ -140,8 +141,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun clearDisplay()
     {
         // Given
-        injectMocks()
-
         doNothing().`when`(fragment).clearPercentage()
         doNothing().`when`(fragment).clearEstimates()
 
@@ -156,9 +155,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     @Test
     fun clearEstimates()
     {
-        // Given
-        injectMocks()
-
         // When
         fragment.clearEstimates()
 
@@ -175,9 +171,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     @Test
     fun clearPercentage()
     {
-        // Given
-        injectMocks()
-
         // When
         fragment.clearPercentage()
 
@@ -251,8 +244,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     {
         // Given
         wheel = SHERMAN_MAX_3_SOLD
-
-        injectMocks()
 
         // When
         fragment.onViewCreated(mockedView, mockedBundle)
@@ -366,8 +357,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun onUpdateVoltageActual()
     {
         // Given
-        injectMocks()
-
         doReturn(VOLTAGE_NEW).`when`(fragment).parseVoltage("$VOLTAGE_NEW_RAW ")
         doReturn(KM).`when`(fragment).readKm()
         doNothing().`when`(fragment).refreshDisplay(VOLTAGE_NEW, KM)
@@ -386,8 +375,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun initialDisplayBluetoothSettings()
     {
         // Given
-        injectMocks()
-
         wheel = S18_1_CONNECTED
 
         // When
@@ -402,9 +389,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     @Test
     fun initialDisplaySoldWheel()
     {
-        // Given
-        injectMocks()
-
         // When
         fragment.initialDisplaySoldWheel()
 
@@ -422,7 +406,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun initialDisplayWheel_whenConnected()
     {
         // Given
-        injectMocks()
         mockRefreshDisplay(VOLTAGE, KM)
 
         wheel = S18_1_CONNECTED
@@ -441,7 +424,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun initialDisplayWheel_whenDisconnected()
     {
         // Given
-        injectMocks()
         mockRefreshDisplay(VOLTAGE, KM)
 
         wheel = S18_1_DISCONNECTED
@@ -519,9 +501,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     @Test
     fun parseVoltage_whenLowerThanMinimum()
     {
-        // Given
-        injectMocks()
-
         // When
         val result = fragment.parseVoltage("${INITIAL_WHEEL.voltageMin - 0.1f} ")
 
@@ -532,9 +511,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     @Test
     fun parseVoltage_withTooManyDecimals()
     {
-        // Given
-        injectMocks()
-
         // When
         val result = fragment.parseVoltage("${VOLTAGE + 0.0001f} ")
 
@@ -546,8 +522,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun readKm()
     {
         // Given
-        injectMocks()
-
         doReturn("$KM").`when`(mockedWidgets).getText(mockedEditKm)
         doReturn(KM).`when`(fragment).parseKm("$KM")
 
@@ -565,8 +539,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun readVoltageActual()
     {
         // Given
-        injectMocks()
-
         doReturn("$VOLTAGE").`when`(mockedWidgets).getText(mockedEditVoltageActual)
         doReturn(VOLTAGE).`when`(fragment).parseVoltage("$VOLTAGE")
 
@@ -584,8 +556,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun reconnect_afterChargingKmIsZero()
     {
         // Given
-        injectMocks()
-
         wheel = S18_1_CONNECTED
 
         val connectionPayload = WheelInfo(KM_NONE, MILEAGE_NEW_RAW, TEMPERATURE_NEW_RAW, VOLTAGE_NEW_RAW)
@@ -612,8 +582,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun reconnect_whenKmIsMoreThanZero()
     {
         // Given
-        injectMocks()
-
         wheel = S18_1_CONNECTED
 
         val connectionPayload = WheelInfo(KM_NEW_RAW, MILEAGE_NEW_RAW, TEMPERATURE_NEW_RAW, VOLTAGE_NEW_RAW)
@@ -640,8 +608,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun refreshDisplay()
     {
         // Given
-        injectMocks()
-
         doReturn(PERCENTAGE).`when`(mockedCalculatorService).percentage(wheel!!, VOLTAGE)
         doNothing().`when`(fragment).refreshEstimates(VOLTAGE, KM)
 
@@ -657,8 +623,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun refreshDisplay_whenInvalidKm()
     {
         // Given
-        injectMocks()
-
         doNothing().`when`(fragment).clearEstimates()
         doNothing().`when`(fragment).updatePercentageFor(VOLTAGE)
 
@@ -673,9 +637,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     @Test
     fun refreshDisplay_whenInvalidVoltageActual()
     {
-        // Given
-        injectMocks()
-
         // When
         fragment.refreshDisplay(INVALID_VOLTAGE_ACTUAL, KM)
 
@@ -688,8 +649,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun refreshEstimates()
     {
         // Given
-        injectMocks()
-
         val estimates = EstimatedValues(CHARGE, REMAINING_RANGE, TOTAL_RANGE)
         doReturn(estimates).`when`(mockedCalculatorService).estimatedValues(wheel!!, VOLTAGE, KM)
 
@@ -717,8 +676,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun refreshEstimates_whenEstimatesAreNull()
     {
         // Given
-        injectMocks()
-
         doReturn(null).`when`(mockedCalculatorService).estimatedValues(wheel!!, VOLTAGE, KM)
 
         // When
@@ -752,8 +709,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun startCharging()
     {
         // Given
-        injectMocks()
-
         BaseFragment.chargeContext.km = -1f
         BaseFragment.chargeContext.voltage = -1f
 
@@ -774,8 +729,6 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
     fun updatePercentageFor()
     {
         // Given
-        injectMocks()
-
         doReturn(PERCENTAGE).`when`(mockedCalculatorService).percentage(wheel!!, VOLTAGE)
 
         // When
@@ -789,7 +742,7 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
         verify(mockedLabelBattery).isVisible = true
     }
 
-    private fun injectMocks()
+    fun injectMocks()
     {
         fragment.buttonCharge = mockedButtonCharge
         fragment.buttonConnect = mockedButtonConnect
@@ -809,9 +762,11 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
         fragment.textRemainingRange = mockedTextRemainingRange
         fragment.textTotalRange = mockedTextTotalRange
         fragment.textVoltageInitial = mockedTextVoltageInitial
+
+        fragment.calculatorService = mockedCalculatorService
     }
 
-    private fun mockFields()
+    fun mockFields()
     {
         mockField(R.id.button_charge, mockedButtonCharge)
         mockField(R.id.button_connect, mockedButtonConnect)
@@ -834,14 +789,14 @@ class WheelViewFragmentTest : FragmentTestBase(WheelViewFragment::class.java)
         mockField(R.id.view_voltage_initial, mockedTextVoltageInitial)
     }
 
-    private fun mockInitialDisplay()
+    fun mockInitialDisplay()
     {
         lenient().doNothing().`when`(fragment).initialDisplayBluetoothSettings()
         lenient().doNothing().`when`(fragment).initialDisplaySoldWheel()
         lenient().doNothing().`when`(fragment).initialDisplayWheel()
     }
 
-    private fun mockRefreshDisplay(voltage: Float, km: Float)
+    fun mockRefreshDisplay(voltage: Float, km: Float)
     {
         doReturn(KM).`when`(fragment).readKm()
         doReturn(VOLTAGE).`when`(fragment).readVoltageActual()

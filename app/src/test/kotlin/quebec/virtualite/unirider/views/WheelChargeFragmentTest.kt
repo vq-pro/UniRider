@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.mockito.BDDMockito.doNothing
 import org.mockito.BDDMockito.given
-import org.mockito.InjectMocks
 import org.mockito.Mock
 import org.mockito.Mockito.doReturn
 import org.mockito.Mockito.lenient
@@ -44,61 +43,62 @@ import quebec.virtualite.unirider.views.BaseFragment.Companion.wheel
 @ExtendWith(MockitoExtension::class)
 class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java)
 {
-
-    @InjectMocks
     @Spy
-    private lateinit var fragment: WheelChargeFragment
+    lateinit var fragment: WheelChargeFragment
 
     @Mock
-    private lateinit var mockedButtonConnect: Button
+    lateinit var mockedButtonConnect: Button
 
     @Mock
-    private lateinit var mockedSwitchFullCharge: SwitchMaterial
+    lateinit var mockedSwitchFullCharge: SwitchMaterial
 
     @Mock
-    private lateinit var mockedCalculatorService: CalculatorService
+    lateinit var mockedCalculatorService: CalculatorService
 
     @Mock
-    private lateinit var mockedEditAmperage: EditText
+    lateinit var mockedEditAmperage: EditText
 
     @Mock
-    private lateinit var mockedEditKm: EditText
+    lateinit var mockedEditKm: EditText
 
     @Mock
-    private lateinit var mockedEditVoltageActual: EditText
+    lateinit var mockedEditVoltageActual: EditText
 
     @Mock
-    private lateinit var mockedEditVoltageRequired: EditText
+    lateinit var mockedEditVoltageRequired: EditText
 
     @Mock
-    private lateinit var mockedTextEstimatedTime: TextView
+    lateinit var mockedTextEstimatedTime: TextView
 
     @Mock
-    private lateinit var mockedTextChargeWarning: TextView
+    lateinit var mockedTextChargeWarning: TextView
 
     @Mock
-    private lateinit var mockedTextEstimatedDiff: TextView
+    lateinit var mockedTextEstimatedDiff: TextView
 
     @Mock
-    private lateinit var mockedTextName: TextView
+    lateinit var mockedTextName: TextView
 
     @Mock
-    private lateinit var mockedTextVoltageRequired: TextView
+    lateinit var mockedTextVoltageRequired: TextView
 
     @Mock
-    private lateinit var mockedTextVoltageRequiredDiff: TextView
+    lateinit var mockedTextVoltageRequiredDiff: TextView
 
     @Mock
-    private lateinit var mockedTextVoltageTarget: TextView
+    lateinit var mockedTextVoltageTarget: TextView
 
     @Mock
-    private lateinit var mockedTextVoltageTargetDiff: TextView
+    lateinit var mockedTextVoltageTargetDiff: TextView
 
     private val WHEEL = S18_1_CONNECTED
 
     @BeforeEach
     fun before()
     {
+        injectMocks()
+        injectCommons(fragment)
+
         wheel = WHEEL
         fragment.cacheVoltageActual = onCharge(VOLTAGE)
 
@@ -143,8 +143,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun display_whenVoltageActualIsLowerThanRequiredAndWeOverrideTheAmperage()
     {
         // Given
-        injectMocks()
-
         fragment.cacheVoltageActual = 77.5f
         fragment.chargerOffset = CHARGER_OFFSET
 
@@ -179,9 +177,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     @Test
     fun displayBlanks()
     {
-        // Given
-        injectMocks()
-
         // When
         fragment.displayBlanks()
 
@@ -198,8 +193,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun displayEstimates()
     {
         // Given
-        injectMocks()
-
         val voltageDiff = 2.5f
         val rawHours = 0.2f
 
@@ -221,9 +214,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     @Test
     fun displayGo()
     {
-        // Given
-        injectMocks()
-
         // When
         fragment.displayGo()
 
@@ -233,6 +223,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(mockedTextEstimatedDiff).text = ""
     }
 
+    // FIXME-1 Parameterized test
     @Test
     fun estimatedTime()
     {
@@ -244,7 +235,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         estimatedTime(0.08f, "11:50", "(5m)")
     }
 
-    private fun estimatedTime(rawHours: Float, expectedEstimatedTime: String, expectedEstimatedTimeDiff: String)
+    fun estimatedTime(rawHours: Float, expectedEstimatedTime: String, expectedEstimatedTimeDiff: String)
     {
         // When
         val estimatedTime = fragment.estimatedTime(rawHours)
@@ -259,7 +250,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun getAmperage()
     {
         // Given
-        injectMocks()
         mockEditAmperageWith(WHEEL.chargeAmperage)
 
         // When
@@ -275,7 +265,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun getAmperage_whenEmpty()
     {
         // Given
-        injectMocks()
         mockEditAmperageWithEmpty()
 
         // When
@@ -292,13 +281,11 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun getVoltageRequired_whenFullCharge()
     {
         // Given
-        injectMocks()
         mockChargeContext(CHARGER_OFFSET)
         mockCheckFullCharge(true)
         mockEditVoltageRequiredWithEmpty()
 
-        given(mockedCalculatorService.requiredVoltageFull(WHEEL))
-            .willReturn(VOLTAGE_FULL)
+        given(mockedCalculatorService.requiredVoltageFull(WHEEL)).willReturn(VOLTAGE_FULL)
 
         val expectedVoltageRequired = offCharge(VOLTAGE_FULL)
 
@@ -315,13 +302,11 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun getVoltageRequired_whenFullChargeAndVoltageRequired()
     {
         // Given
-        injectMocks()
         mockChargeContext(CHARGER_OFFSET)
         mockCheckFullCharge(true)
         mockEditVoltageRequiredWith(VOLTAGE)
 
-        given(mockedCalculatorService.requiredVoltageFull(WHEEL))
-            .willReturn(VOLTAGE_FULL)
+        given(mockedCalculatorService.requiredVoltageFull(WHEEL)).willReturn(VOLTAGE_FULL)
 
         val expectedVoltageRequired = offCharge(VOLTAGE_FULL)
 
@@ -338,15 +323,15 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun getVoltageRequired_whenKmIsSet()
     {
         // Given
-        injectMocks()
         mockChargeContext(KM, VOLTAGE, CHARGER_OFFSET)
         mockCheckFullCharge(false)
         mockEditKmWith(KM_REQUESTED)
         mockEditVoltageRequiredWithEmpty()
 
         val voltageRequired = VOLTAGE + 1
-        given(mockedCalculatorService.requiredVoltageOffCharger(WHEEL, VOLTAGE, KM, KM_REQUESTED))
-            .willReturn(voltageRequired)
+        given(mockedCalculatorService.requiredVoltageOffCharger(WHEEL, VOLTAGE, KM, KM_REQUESTED)).willReturn(
+            voltageRequired
+        )
 
         // When
         val result = fragment.getVoltageRequired()
@@ -361,14 +346,14 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun getVoltageRequired_whenKmIsSetToFull()
     {
         // Given
-        injectMocks()
         mockChargeContext(KM, VOLTAGE, CHARGER_OFFSET)
         mockCheckFullCharge(false)
         mockEditKmWith(KM_REQUESTED)
         mockEditVoltageRequiredWithEmpty()
 
-        given(mockedCalculatorService.requiredVoltageOffCharger(WHEEL, VOLTAGE, KM, KM_REQUESTED))
-            .willReturn(VOLTAGE_FULL)
+        given(mockedCalculatorService.requiredVoltageOffCharger(WHEEL, VOLTAGE, KM, KM_REQUESTED)).willReturn(
+            VOLTAGE_FULL
+        )
 
         val expectedVoltageRequired = VOLTAGE_FULL - CHARGER_OFFSET
 
@@ -385,7 +370,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun getVoltageRequired_whenVoltageIsSetRequired()
     {
         // Given
-        injectMocks()
         mockChargeContext(CHARGER_OFFSET)
         mockCheckFullCharge(false)
         mockEditVoltageRequiredWith(VOLTAGE_NEW_RAW)
@@ -434,15 +418,11 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verifyFieldAssignment(R.id.view_name, fragment.textName, mockedTextName)
         verifyFieldAssignment(R.id.view_voltage_required, fragment.textVoltageRequired, mockedTextVoltageRequired)
         verifyFieldAssignment(
-            R.id.view_voltage_required_diff,
-            fragment.textVoltageRequiredDiff,
-            mockedTextVoltageRequiredDiff
+            R.id.view_voltage_required_diff, fragment.textVoltageRequiredDiff, mockedTextVoltageRequiredDiff
         )
         verifyFieldAssignment(R.id.view_voltage_target, fragment.textVoltageTarget, mockedTextVoltageTarget)
         verifyFieldAssignment(
-            R.id.view_voltage_target_diff,
-            fragment.textVoltageTargetDiff,
-            mockedTextVoltageTargetDiff
+            R.id.view_voltage_target_diff, fragment.textVoltageTargetDiff, mockedTextVoltageTargetDiff
         )
 
         verifyOnClick(mockedButtonConnect)
@@ -479,8 +459,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onConnect()
     {
         // Given
-        injectMocks()
-
         doNothing().`when`(fragment).display()
         val connectionPayload = WheelInfo(KM_NEW_RAW, MILEAGE_NEW_RAW, TEMPERATURE_NEW_RAW, VOLTAGE_NEW_RAW)
 
@@ -526,7 +504,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onUpdateAmperage()
     {
         // Given
-        injectMocks()
         doNothing().`when`(fragment).display()
 
         // When
@@ -537,6 +514,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verifyNoInteractions(mockedSwitchFullCharge)
     }
 
+    // FIXME-1 Parameterized
     @Test
     fun onUpdateAmperage_whenInvalid_displayBlanks()
     {
@@ -545,11 +523,10 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         onUpdateAmperage_whenInvalid_displayBlanks("a ")
     }
 
-    private fun onUpdateAmperage_whenInvalid_displayBlanks(amperage: String)
+    fun onUpdateAmperage_whenInvalid_displayBlanks(amperage: String)
     {
         // Given
         reset(fragment)
-        injectMocks()
 
         // When
         fragment.onUpdateAmperage().invoke(amperage)
@@ -562,7 +539,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onUpdateKm()
     {
         // Given
-        injectMocks()
         doNothing().`when`(fragment).display()
 
         // When
@@ -574,6 +550,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(fragment).display()
     }
 
+    // FIXME-1 Parameterized
     @Test
     fun onUpdateKm_whenInvalid_displayBlanks()
     {
@@ -586,7 +563,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     {
         // Given
         reset(fragment)
-        injectMocks()
 
         // When
         fragment.onUpdateKm().invoke(km)
@@ -599,7 +575,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onUpdateVoltageActual_whenFullChargeIsEnabled_update()
     {
         // Given
-        injectMocks()
         mockCheckFullCharge(true)
 
         doNothing().`when`(fragment).display()
@@ -616,7 +591,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onUpdateVoltageActual_withNoKmAndNoVoltageRequired_displayBlanks()
     {
         // Given
-        injectMocks()
         mockCheckFullCharge(false)
         mockEditKmWithEmpty()
         mockEditVoltageRequiredWithEmpty()
@@ -635,7 +609,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onUpdateVoltageActual_withKmAndNoVoltageRequired_update()
     {
         // Given
-        injectMocks()
         mockCheckFullCharge(false)
         mockEditKmWith(KM)
         mockEditVoltageRequiredWithEmpty()
@@ -654,7 +627,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onUpdateVoltageActual_withVoltageRequired_update()
     {
         // Given
-        injectMocks()
         mockCheckFullCharge(false)
         mockEditKmWith(KM)
         mockEditVoltageRequiredWith(VOLTAGE_NEW_RAW)
@@ -669,6 +641,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(fragment).updateVoltageActual(VOLTAGE)
     }
 
+    // FIXME-1 Parameterized
     @Test
     fun onUpdateVoltageActual_whenInvalid_displayBlanks()
     {
@@ -682,7 +655,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     {
         // Given
         reset(fragment)
-        injectMocks()
 
         // When
         fragment.onUpdateVoltageActual().invoke(voltage)
@@ -696,7 +668,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun onUpdateVoltageRequired()
     {
         // Given
-        injectMocks()
         doNothing().`when`(fragment).display()
 
         // When
@@ -708,6 +679,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(fragment).display()
     }
 
+    // FIXME-1 Parameterized
     @Test
     fun onUpdateVoltageRequired_whenInvalid_displayBlanks()
     {
@@ -720,7 +692,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     {
         // Given
         reset(fragment)
-        injectMocks()
 
         // When
         fragment.onUpdateVoltageRequired().invoke(voltage)
@@ -733,7 +704,6 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
     fun updateVoltageActual_whenFirstTime()
     {
         // Given
-        injectMocks()
         mockChargeContext(KM, VOLTAGE)
 
         fragment.cacheVoltageActual = null
@@ -766,44 +736,48 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         assertThat(fragment.chargerOffset).isEqualTo(value)
     }
 
-    private fun formatAmperage(amperage: Float): String
+    fun formatAmperage(amperage: Float): String
     {
         return "$amperage".substringBefore(".0")
     }
 
-    private fun injectMocks()
+    fun injectMocks()
     {
+        fragment.buttonConnect = mockedButtonConnect
+        fragment.calculatorService = mockedCalculatorService
         fragment.editAmperage = mockedEditAmperage
         fragment.editKm = mockedEditKm
         fragment.editVoltageActual = mockedEditVoltageActual
         fragment.editVoltageRequired = mockedEditVoltageRequired
+        fragment.switchFullCharge = mockedSwitchFullCharge
         fragment.textChargeWarning = mockedTextChargeWarning
         fragment.textEstimatedDiff = mockedTextEstimatedDiff
         fragment.textEstimatedTime = mockedTextEstimatedTime
+        fragment.textName = mockedTextName
         fragment.textVoltageRequired = mockedTextVoltageRequired
         fragment.textVoltageRequiredDiff = mockedTextVoltageRequiredDiff
         fragment.textVoltageTarget = mockedTextVoltageTarget
         fragment.textVoltageTargetDiff = mockedTextVoltageTargetDiff
     }
 
-    private fun mockChargeContext(km: Float, voltage: Float)
+    fun mockChargeContext(km: Float, voltage: Float)
     {
         BaseFragment.chargeContext.km = km
         BaseFragment.chargeContext.voltage = voltage
     }
 
-    private fun mockChargeContext(chargerOffset: Float)
+    fun mockChargeContext(chargerOffset: Float)
     {
         fragment.chargerOffset = chargerOffset
     }
 
-    private fun mockChargeContext(km: Float, voltage: Float, chargerOffset: Float)
+    fun mockChargeContext(km: Float, voltage: Float, chargerOffset: Float)
     {
         mockChargeContext(km, voltage)
         mockChargeContext(chargerOffset)
     }
 
-    private fun mockFields()
+    fun mockFields()
     {
         mockField(R.id.button_connect_charge, mockedButtonConnect)
         mockField(R.id.check_full_charge, mockedSwitchFullCharge)
@@ -821,46 +795,46 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         mockField(R.id.view_voltage_target_diff, mockedTextVoltageTargetDiff)
     }
 
-    private fun mockCheckFullCharge(value: Boolean)
+    fun mockCheckFullCharge(value: Boolean)
     {
         given(mockedSwitchFullCharge.isChecked).willReturn(value)
     }
 
-    private fun mockEditAmperageWith(amperage: Float)
+    fun mockEditAmperageWith(amperage: Float)
     {
         given(mockedWidgets.getText(mockedEditAmperage)).willReturn("$amperage")
     }
 
-    private fun mockEditAmperageWithEmpty()
+    fun mockEditAmperageWithEmpty()
     {
         given(mockedWidgets.getText(mockedEditAmperage)).willReturn("")
     }
 
-    private fun mockEditKmWith(km: Float)
+    fun mockEditKmWith(km: Float)
     {
         given(mockedWidgets.getText(mockedEditKm)).willReturn("$km")
     }
 
-    private fun mockEditKmWithEmpty()
+    fun mockEditKmWithEmpty()
     {
         given(mockedWidgets.getText(mockedEditKm)).willReturn("")
     }
 
-    private fun mockEditVoltageRequiredWith(voltage: Float)
+    fun mockEditVoltageRequiredWith(voltage: Float)
     {
         lenient().`when`(mockedWidgets.getText(mockedEditVoltageRequired)).thenReturn("$voltage")
     }
 
-    private fun mockEditVoltageRequiredWithEmpty()
+    fun mockEditVoltageRequiredWithEmpty()
     {
         lenient().`when`(mockedWidgets.getText(mockedEditVoltageRequired)).thenReturn("")
     }
 
-    private fun offCharge(voltage: Float) = round(voltage - CHARGER_OFFSET)
+    fun offCharge(voltage: Float) = round(voltage - CHARGER_OFFSET)
 
-    private fun onCharge(voltage: Float) = round(voltage + CHARGER_OFFSET)
+    fun onCharge(voltage: Float) = round(voltage + CHARGER_OFFSET)
 
-    private fun verifyVoltage(voltage: Float)
+    fun verifyVoltage(voltage: Float)
     {
         verify(mockedTextVoltageTarget).setText("${onCharge(voltage)}")
         verify(mockedTextVoltageRequired).setText("$voltage")

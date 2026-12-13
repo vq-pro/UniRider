@@ -5,9 +5,9 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
-import org.mockito.InjectMocks
 import org.mockito.Mock
 import org.mockito.Mockito.verify
+import org.mockito.Spy
 import org.mockito.junit.jupiter.MockitoExtension
 import quebec.virtualite.commons.android.bluetooth.BluetoothDevice
 import quebec.virtualite.commons.android.utils.CollectionUtils.setList
@@ -31,19 +31,21 @@ import quebec.virtualite.unirider.test.domain.TestConstants.VOLTAGE_NEW_RAW
 @ExtendWith(MockitoExtension::class)
 class WheelScanFragmentTest : FragmentTestBase(WheelScanFragment::class.java)
 {
-
     private val DEVICE = BluetoothDevice(DEVICE_NAME, DEVICE_ADDR)
     private val DEVICE2 = BluetoothDevice(DEVICE_NAME2, DEVICE_ADDR2)
 
-    @InjectMocks
-    private lateinit var fragment: WheelScanFragment
+    @Spy
+    lateinit var fragment: WheelScanFragment
 
     @Mock
-    private lateinit var mockedLvDevices: ListView
+    lateinit var mockedLvDevices: ListView
 
     @BeforeEach
     fun before()
     {
+        injectMocks()
+        injectCommons(fragment)
+
         BaseFragment.wheel = S18_1_CONNECTED
 
         mockField(R.id.devices, mockedLvDevices)
@@ -134,5 +136,10 @@ class WheelScanFragmentTest : FragmentTestBase(WheelScanFragment::class.java)
 
         verify(mockedDb).saveWheel(BaseFragment.wheel!!)
         verify(mockedFragments).navigateBack()
+    }
+
+    fun injectMocks()
+    {
+        fragment.lvDevices = mockedLvDevices
     }
 }

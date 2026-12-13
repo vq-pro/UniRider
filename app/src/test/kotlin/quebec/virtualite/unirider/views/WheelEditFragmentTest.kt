@@ -8,7 +8,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.mockito.BDDMockito.given
-import org.mockito.InjectMocks
 import org.mockito.Mock
 import org.mockito.Mockito.doNothing
 import org.mockito.Mockito.lenient
@@ -47,55 +46,57 @@ import quebec.virtualite.unirider.test.domain.TestConstants.WH_NEW
 @ExtendWith(MockitoExtension::class)
 class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
 {
-    @InjectMocks
     @Spy
-    private lateinit var fragment: WheelEditFragment
+    lateinit var fragment: WheelEditFragment
 
     @Mock
-    private lateinit var mockedButtonDelete: Button
+    lateinit var mockedButtonDelete: Button
 
     @Mock
-    private lateinit var mockedButtonSave: Button
+    lateinit var mockedButtonSave: Button
 
     @Mock
-    private lateinit var mockedEditChargeAmperage: EditText
+    lateinit var mockedEditChargeAmperage: EditText
 
     @Mock
-    private lateinit var mockedEditChargeRate: EditText
+    lateinit var mockedEditChargeRate: EditText
 
     @Mock
-    private lateinit var mockedEditDistanceOffset: EditText
+    lateinit var mockedEditDistanceOffset: EditText
 
     @Mock
-    private lateinit var mockedEditMileage: EditText
+    lateinit var mockedEditMileage: EditText
 
     @Mock
-    private lateinit var mockedEditName: EditText
+    lateinit var mockedEditName: EditText
 
     @Mock
-    private lateinit var mockedEditPreMileage: EditText
+    lateinit var mockedEditPreMileage: EditText
 
     @Mock
-    private lateinit var mockedEditVoltageFull: EditText
+    lateinit var mockedEditVoltageFull: EditText
 
     @Mock
-    private lateinit var mockedEditVoltageMax: EditText
+    lateinit var mockedEditVoltageMax: EditText
 
     @Mock
-    private lateinit var mockedEditVoltageMin: EditText
+    lateinit var mockedEditVoltageMin: EditText
 
     @Mock
-    private lateinit var mockedEditWh: EditText
+    lateinit var mockedEditWh: EditText
 
     @Mock
-    private lateinit var mockedSwitchSold: SwitchMaterial
+    lateinit var mockedSwitchSold: SwitchMaterial
 
     @Mock
-    private lateinit var mockedWheelValidator: WheelValidator
+    lateinit var mockedWheelValidator: WheelValidator
 
     @BeforeEach
     fun before()
     {
+        injectMocks()
+        injectCommons(fragment)
+
         BaseFragment.wheel = S18_1_DISCONNECTED
 
         mockExternal()
@@ -207,7 +208,6 @@ class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
     {
         // Given
         changeCanBeSaved(true)
-        injectMocks()
 
         // When
         fragment.enableSaveIfChanged()
@@ -222,7 +222,6 @@ class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
     {
         // Given
         changeCanBeSaved(true)
-        injectMocks()
 
         given(mockedDb.findDuplicate(any())).willReturn(true)
 
@@ -239,7 +238,6 @@ class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
     {
         // Given
         changeCanBeSaved(false)
-        injectMocks()
 
         // When
         fragment.enableSaveIfChanged()
@@ -782,7 +780,7 @@ class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
         assertThat(fragment.updatedWheel).isEqualTo(S18_1_CONNECTED.copy(wh = 0))
     }
 
-    private fun changeCanBeSaved(canSave: Boolean)
+    fun changeCanBeSaved(canSave: Boolean)
     {
         fragment.initialWheel = definedWheel()
         fragment.updatedWheel = fragment.initialWheel
@@ -790,22 +788,21 @@ class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
         given(mockedWheelValidator.canSave(any(), any())).willReturn(canSave)
     }
 
-    private fun definedWheel() = S18_1_CONNECTED
+    fun definedWheel() = S18_1_CONNECTED
 
-    private fun initUpdate()
+    fun initUpdate()
     {
-        injectMocks()
-
         doNothing().`when`(fragment).enableSaveIfChanged()
         fragment.updatedWheel = definedWheel()
     }
 
-    private fun injectMocks()
+    fun injectMocks()
     {
         fragment.buttonSave = mockedButtonSave
+        fragment.wheelValidator = mockedWheelValidator
     }
 
-    private fun mockFields()
+    fun mockFields()
     {
         mockField(R.id.button_delete, mockedButtonDelete)
         mockField(R.id.button_save, mockedButtonSave)
@@ -822,7 +819,7 @@ class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
         mockField(R.id.edit_wh, mockedEditWh)
     }
 
-    private fun mockVoltageMax()
+    fun mockVoltageMax()
     {
         fragment.editVoltageMax = mockedEditVoltageMax
         lenient().`when`(mockedWidgets.getText(mockedEditVoltageMax)).thenReturn("$VOLTAGE_MAX")

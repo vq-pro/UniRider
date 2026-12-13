@@ -10,7 +10,7 @@ import org.mockito.junit.jupiter.MockitoExtension
 class ByteArrayUtilsTest
 {
     @InjectMocks
-    private lateinit var utils: ByteArrayUtils
+    lateinit var utils: ByteArrayUtils
 
     @Test
     fun byteArrayInt2()

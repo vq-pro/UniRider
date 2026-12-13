@@ -10,7 +10,7 @@ import android.widget.Spinner
 import com.google.android.material.switchmaterial.SwitchMaterial
 import org.assertj.core.api.Assertions.assertThat
 import org.mockito.BDDMockito.lenient
-import org.mockito.Mock
+import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.kotlin.any
 import org.mockito.kotlin.argumentCaptor
@@ -28,38 +28,44 @@ import quebec.virtualite.unirider.test.domain.TestConstants.LABEL_KM
 
 open class FragmentTestBase(fragmentType: Class<*>)
 {
-
     internal val fragmentClass: String = fragmentType.simpleName
 
     internal val DONT_ATTACH_TO_ROOT = false
     internal val SAVED_INSTANCE_STATE: Bundle? = null
 
-    @Mock
-    lateinit var mockedBundle: Bundle
+    //    @Mock
+    var mockedBundle: Bundle = mock()
 
-    @Mock
-    lateinit var mockedConnector: BluetoothServices
+    //    @Mock
+    var mockedConnector: BluetoothServices = mock()
 
-    @Mock
-    lateinit var mockedContainer: ViewGroup
+    //    @Mock
+    var mockedContainer: ViewGroup = mock()
 
-    @Mock
-    lateinit var mockedDb: WheelDb
+    //    @Mock
+    var mockedDb: WheelDb = mock()
 
-    @Mock
-    lateinit var mockedExternal: ExternalServices
+    //    @Mock
+    var mockedExternal: ExternalServices = mock()
 
-    @Mock
-    lateinit var mockedFragments: CommonFragmentServices
+    //    @Mock
+    var mockedFragments: CommonFragmentServices = mock()
 
-    @Mock
-    lateinit var mockedInflater: LayoutInflater
+    //    @Mock
+    var mockedInflater: LayoutInflater = mock()
 
-    @Mock
-    lateinit var mockedView: View
+    //    @Mock
+    var mockedView: View = mock()
 
-    @Mock
-    lateinit var mockedWidgets: CommonWidgetServices
+    //    @Mock
+    var mockedWidgets: CommonWidgetServices = mock()
+
+    fun injectCommons(fragment: BaseFragment)
+    {
+        fragment.external = mockedExternal
+        fragment.fragments = mockedFragments
+        fragment.widgets = mockedWidgets
+    }
 
     @Suppress("UNCHECKED_CAST")
     fun mockExternal()

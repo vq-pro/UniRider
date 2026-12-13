@@ -10,9 +10,8 @@ import org.mockito.junit.jupiter.MockitoExtension
 @ExtendWith(MockitoExtension::class)
 class BaseFragmentTest
 {
-
     @InjectMocks
-    private lateinit var baseFragment: BaseFragment
+    lateinit var baseFragment: BaseFragment
 
     @ParameterizedTest
     @CsvSource(

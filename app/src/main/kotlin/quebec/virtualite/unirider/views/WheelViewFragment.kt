@@ -41,7 +41,7 @@ class WheelViewFragment : BaseFragment()
 
     internal var estimates: EstimatedValues? = null
 
-    private var calculatorService = CalculatorService()
+    internal var calculatorService = CalculatorService()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View?
     {

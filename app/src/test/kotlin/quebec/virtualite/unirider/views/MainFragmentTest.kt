@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
 import org.mockito.BDDMockito.doNothing
 import org.mockito.BDDMockito.given
-import org.mockito.InjectMocks
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.Spy
@@ -44,25 +43,27 @@ private const val LIST_ENTRY4 = 3
 @ExtendWith(MockitoExtension::class)
 class MainFragmentTest : FragmentTestBase(MainFragment::class.java)
 {
-    @InjectMocks
     @Spy
-    private lateinit var fragment: MainFragment
+    lateinit var fragment: MainFragment
 
     @Mock
-    private lateinit var mockedLVWheels: ListView
+    lateinit var mockedLVWheels: ListView
 
     @Mock
-    private lateinit var mockedTextMileage: TextView
+    lateinit var mockedTextTotalMileage: TextView
 
     @Mock
-    private lateinit var mockedTextName: TextView
+    lateinit var mockedRowTextMileage: TextView
 
     @Mock
-    private lateinit var mockedTextTotalMileage: TextView
+    lateinit var mockedRowTextName: TextView
 
     @BeforeEach
     fun before()
     {
+        injectMocks()
+        injectCommons(fragment)
+
         mockExternal()
         mockFragments()
         mockStrings()
@@ -111,60 +112,60 @@ class MainFragmentTest : FragmentTestBase(MainFragment::class.java)
     fun onDisplayWheel()
     {
         // Given
-        mockField(R.id.row_name, mockedTextName)
-        mockField(R.id.row_mileage, mockedTextMileage)
+        mockField(R.id.row_name, mockedRowTextName)
+        mockField(R.id.row_mileage, mockedRowTextMileage)
 
         // When
         fragment.onDisplayWheel().invoke(mockedView, WHEEL_ROW_S18_1_123)
 
         // Then
-        verify(mockedTextName).text = NAME
-        verify(mockedTextMileage).text = "${PREMILEAGE + MILEAGE} $LABEL_KM"
+        verify(mockedRowTextName).text = NAME
+        verify(mockedRowTextMileage).text = "${PREMILEAGE + MILEAGE} $LABEL_KM"
     }
 
     @Test
     fun onDisplayWheel_newItem_hideMileageZero()
     {
         // Given
-        mockField(R.id.row_name, mockedTextName)
-        mockField(R.id.row_mileage, mockedTextMileage)
+        mockField(R.id.row_name, mockedRowTextName)
+        mockField(R.id.row_mileage, mockedRowTextMileage)
 
         // When
         fragment.onDisplayWheel().invoke(mockedView, WHEEL_ROW_NEW)
 
         // Then
-        verify(mockedTextName).text = NAME_NEW
-        verify(mockedTextMileage).text = ""
+        verify(mockedRowTextName).text = NAME_NEW
+        verify(mockedRowTextMileage).text = ""
     }
 
     @Test
     fun onDisplayWheel_soldItemWhenCollapsed_showMileage()
     {
         // Given
-        mockField(R.id.row_name, mockedTextName)
-        mockField(R.id.row_mileage, mockedTextMileage)
+        mockField(R.id.row_name, mockedRowTextName)
+        mockField(R.id.row_mileage, mockedRowTextMileage)
 
         // When
         fragment.onDisplayWheel().invoke(mockedView, WheelRow(0, NAME_SOLD, 1))
 
         // Then
-        verify(mockedTextName).text = NAME_SOLD
-        verify(mockedTextMileage).text = "1 $LABEL_KM"
+        verify(mockedRowTextName).text = NAME_SOLD
+        verify(mockedRowTextMileage).text = "1 $LABEL_KM"
     }
 
     @Test
     fun onDisplayWheel_soldItemWhenOpened_hideMileageZero()
     {
         // Given
-        mockField(R.id.row_name, mockedTextName)
-        mockField(R.id.row_mileage, mockedTextMileage)
+        mockField(R.id.row_name, mockedRowTextName)
+        mockField(R.id.row_mileage, mockedRowTextMileage)
 
         // When
         fragment.onDisplayWheel().invoke(mockedView, WheelRow(0, NAME_SOLD, 0))
 
         // Then
-        verify(mockedTextName).text = NAME_SOLD
-        verify(mockedTextMileage).text = ""
+        verify(mockedRowTextName).text = NAME_SOLD
+        verify(mockedRowTextMileage).text = ""
     }
 
     @Test
@@ -359,5 +360,11 @@ class MainFragmentTest : FragmentTestBase(MainFragment::class.java)
         )
         verify(mockedTextTotalMileage).text =
             "${PREMILEAGE + PREMILEAGE2 + PREMILEAGE3 + PREMILEAGE4 + MILEAGE + MILEAGE2 + MILEAGE3 + MILEAGE4} km"
+    }
+
+    fun injectMocks()
+    {
+        fragment.lvWheels = mockedLVWheels
+        fragment.textTotalMileage = mockedTextTotalMileage
     }
 }

@@ -26,7 +26,7 @@ import java.util.stream.Stream
 class WheelValidatorTest
 {
     @InjectMocks
-    private lateinit var comparator: WheelValidator
+    lateinit var comparator: WheelValidator
 
     companion object
     {
@@ -116,7 +116,7 @@ class WheelValidatorTest
     @MethodSource("cannotSave")
     fun cannotSave(updatedWheel: WheelEntity) = canSaveOrNot(updatedWheel, false)
 
-    private fun canSaveOrNot(updatedWheel: WheelEntity, expectedCanSave: Boolean)
+    fun canSaveOrNot(updatedWheel: WheelEntity, expectedCanSave: Boolean)
     {
         // When
         val result = comparator.canSave(updatedWheel, WHEEL)

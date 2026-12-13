@@ -8,17 +8,19 @@ import android.widget.Button
 import android.widget.TextView
 import quebec.virtualite.unirider.R
 
-class WheelConfirmationDeleteFragment : BaseFragment() {
-
+class WheelConfirmationDeleteFragment : BaseFragment()
+{
     internal lateinit var buttonDeleteCancel: Button
     internal lateinit var buttonDeleteConfirmation: Button
     internal lateinit var textName: TextView
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View?
+    {
         return inflater.inflate(R.layout.wheel_confirmation_delete_fragment, container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    {
         super.onViewCreated(view, savedInstanceState)
 
         textName = view.findViewById(R.id.view_name)

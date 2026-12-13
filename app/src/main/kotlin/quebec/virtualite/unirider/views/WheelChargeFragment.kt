@@ -42,8 +42,8 @@ class WheelChargeFragment : BaseFragment() {
     internal var cacheVoltageActual: Float? = null
     internal var chargerOffset: Float? = null
 
-    private val dateUtils = DateUtils()
-    private var calculatorService = CalculatorService()
+    internal var calculatorService = CalculatorService()
+    internal val dateUtils = DateUtils()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.wheel_charge_fragment, container, false)
