@@ -31,7 +31,7 @@ class TestDomain(applicationContext: Context)
             "$voltage$SUFFIX_VOLTAGE"
 
         fun formatVoltage(voltage: String): String =
-            if (!voltage.isEmpty())
+            if (voltage.isNotEmpty())
                 formatVoltage(floatOf(voltage))
             else
                 ""
@@ -74,8 +74,6 @@ class TestDomain(applicationContext: Context)
     {
         db.deleteAll()
     }
-
-    private fun commaSeparatedList(itemsInAString: String) = itemsInAString.split(',').map { item -> item.trim() }
 
     fun forEachWheel(lambda: (Map.Entry<String, WheelEntity>) -> Unit)
     {
@@ -186,6 +184,8 @@ class TestDomain(applicationContext: Context)
 
     private fun amps(value: String): Float =
         floatOfWithSuffix(value, "A")
+
+    private fun commaSeparatedList(itemsInAString: String) = itemsInAString.split(',').map { item -> item.trim() }
 
     private fun floatOfWithSuffix(value: String, suffix: String): Float
     {

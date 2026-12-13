@@ -128,70 +128,22 @@ ksp {
 }
 
 dependencies {
-    val androidMaterialVersion = "1.14.0"
-    val androidxAnnotationVersion = "1.11.0"
-    val androidxNavigationVersion = "2.10.2"
-    val assertJVersion = "3.27.7"
-    val coreVersion = "1.7.0"
-    val cucumberVersion = "4.1.1"
-    val cucumberPicoVersion = "4.1.1"
-    val espressoVersion = "3.7.0"
-    val extJUnitVersion = "1.3.0"
-    val jacksonVersion = "2.22.3"
-    val jacksonAnnotationVersion = "2.22"
-    val junitVersion = "6.1.3"
-    val mockitoInlineVersion = "5.1.1"
-    val mockitoKotlinVersion = "4.1.0"
-    val roomVersion = "2.8.5"
-    val rulesVersion = "1.7.0"
-    val runnerVersion = "1.7.0"
-    val supportAnnotationsVersion = "28.0.0"
-
-    // App dependencies
-    implementation("androidx.annotation:annotation:$androidxAnnotationVersion")
-    implementation("androidx.navigation:navigation-fragment-ktx:$androidxNavigationVersion")
-    implementation("androidx.navigation:navigation-ui-ktx:$androidxNavigationVersion")
-    implementation("com.google.android.material:material:$androidMaterialVersion")
-
-    // Database
-    implementation("androidx.room:room-runtime:$roomVersion")
-    implementation("androidx.room:room-ktx:$roomVersion")
-    ksp("androidx.room:room-compiler:$roomVersion")
+    implementation(libs.bundles.android)
+    implementation(libs.bundles.database)
+    implementation(libs.bundles.jackson)
+    ksp(libs.androidx.room.compiler)
 
     // Unit Tests
-    testImplementation(platform("org.junit:junit-bom:$junitVersion"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testImplementation("org.junit.platform:junit-platform-engine:$junitVersion")
-    testImplementation("org.junit.platform:junit-platform-launcher:$junitVersion")
-
-    testImplementation("org.assertj:assertj-core:$assertJVersion")
-
-    testImplementation("org.mockito:mockito-inline:$mockitoInlineVersion")
-    testImplementation("org.mockito:mockito-junit-jupiter:$mockitoInlineVersion")
-    testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.assertJ)
+    testImplementation(libs.bundles.junit)
+    testImplementation(libs.bundles.mockito)
 
     // Integration Tests
-    androidTestImplementation(platform("org.junit:junit-bom:$junitVersion"))
-    androidTestImplementation("org.junit.jupiter:junit-jupiter")
+    androidTestImplementation(platform(libs.junit.bom))
+    androidTestImplementation(libs.junit.jupiter)
 
-    androidTestImplementation("org.assertj:assertj-core:$assertJVersion")
-
-    androidTestImplementation("androidx.test:core:$coreVersion")
-    androidTestImplementation("androidx.test:core-ktx:$coreVersion")
-    androidTestImplementation("androidx.test.ext:junit:$extJUnitVersion")
-    androidTestImplementation("androidx.test.ext:junit-ktx:$extJUnitVersion")
-    androidTestImplementation("androidx.test:runner:$runnerVersion")
-    androidTestImplementation("androidx.test.espresso:espresso-core:$espressoVersion")
-    androidTestImplementation("com.android.support:support-annotations:$supportAnnotationsVersion")
-    androidTestImplementation("androidx.test:rules:$rulesVersion")
-//    androidTestImplementation 'com.android.support.test:rules:1.0.2'
-
-    // Cucumber
-    androidTestImplementation("io.cucumber:cucumber-android:$cucumberVersion")
-    androidTestImplementation("io.cucumber:cucumber-picocontainer:$cucumberPicoVersion")
-
-    // Jackson
-    implementation("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion")
-    implementation("com.fasterxml.jackson.core:jackson-core:$jacksonVersion")
-    implementation("com.fasterxml.jackson.core:jackson-annotations:$jacksonAnnotationVersion")
+    androidTestImplementation(libs.assertJ)
+    androidTestImplementation(libs.bundles.android.test)
+    androidTestImplementation(libs.bundles.cucumber)
 }
