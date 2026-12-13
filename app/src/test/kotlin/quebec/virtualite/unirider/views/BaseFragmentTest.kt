@@ -15,12 +15,12 @@ class BaseFragmentTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "55.6f - 55.6",
             "55f   - 55",
             "50f   - 50"
-        ]
+        ],
+        delimiter = '-'
     )
     fun textKmWithDecimal(km: Float, expectedDisplay: String)
     {
@@ -33,11 +33,11 @@ class BaseFragmentTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "55.6f  - 55.6",
             "102.3f - 102.3"
-        ]
+        ],
+        delimiter = '-'
     )
     fun textPercentageWithDecimal(percentage: Float, expectedDisplay: String)
     {
@@ -50,12 +50,12 @@ class BaseFragmentTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "32.5f - 32.5",
             "30.0f - 30.0",
             "29.9f - 29.9"
-        ]
+        ],
+        delimiter = '-'
     )
     fun textWhPerKm(whPerKm: Float, expectedDisplay: String)
     {

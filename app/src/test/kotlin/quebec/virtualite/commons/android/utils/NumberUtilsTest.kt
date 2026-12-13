@@ -12,13 +12,13 @@ class NumberUtilsTest
 {
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "12.0 - 12.0f",
             "12.4 - 12.4f",
             "''   - 0.0f",
             "' '  - 0.0f"
-        ]
+        ],
+        delimiter = '-'
     )
     fun floatOf(value: String, expectedResult: Float)
     {
@@ -31,13 +31,13 @@ class NumberUtilsTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "12    - 12",
             "'12 ' - 12",
             "''    - 0",
             "' '   - 0"
-        ]
+        ],
+        delimiter = '-'
     )
     fun intOf(value: String, expectedResult: Int)
     {
@@ -63,7 +63,6 @@ class NumberUtilsTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "    1.123f -     1.1f",
             "    2.001f -     2.0f",
@@ -71,7 +70,8 @@ class NumberUtilsTest
             "    2.550f -     2.6f",
             "    2.551f -     2.6f",
             "24094.455f - 24094.5f"
-        ]
+        ],
+        delimiter = '-'
     )
     fun round_2parms(value: Float, expectedResult: Float)
     {
@@ -84,13 +84,13 @@ class NumberUtilsTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "1     - 1f",
             "1.1   - 1.1f",
             "' '   - 0f",
             "'ab ' - 0f"
-        ]
+        ],
+        delimiter = '-'
     )
     fun safeFloatOf(string: String, expectedValue: Float)
     {
@@ -103,13 +103,13 @@ class NumberUtilsTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "1     - 1",
             "1.1   - 0",
             "' '   - 0",
             "'ab ' - 0"
-        ]
+        ],
+        delimiter = '-'
     )
     fun safeIntOf(string: String, expectedValue: Int)
     {

@@ -9,6 +9,8 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.CsvSource
 import org.mockito.BDDMockito.doNothing
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
@@ -223,18 +225,17 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(mockedTextEstimatedDiff).text = ""
     }
 
-    // FIXME-1 Parameterized test
-    @Test
-    fun estimatedTime()
-    {
-        estimatedTime(0f, "11:45", "")
-        estimatedTime(1f, "12:45", "(1h)")
-        estimatedTime(2.75f, "14:30", "(2h45m)")
-        estimatedTime(0.1625f, "11:55", "(10m)")
-        estimatedTime(9f / 8f, "12:53", "(1h8m)")
-        estimatedTime(0.08f, "11:50", "(5m)")
-    }
-
+    @ParameterizedTest
+    @CsvSource(
+        value = [
+            "0f      - 11:45 - ''",
+            "1f      - 12:45 - (1h)",
+            "2.75f   - 14:30 - (2h45m)",
+            "0.1625f - 11:55 - (10m)",
+            "1.125f  - 12:53 - (1h8m)",
+            "0.08f   - 11:50 - (5m)"],
+        delimiter = '-'
+    )
     fun estimatedTime(rawHours: Float, expectedEstimatedTime: String, expectedEstimatedTimeDiff: String)
     {
         // When
@@ -514,15 +515,8 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verifyNoInteractions(mockedSwitchFullCharge)
     }
 
-    // FIXME-1 Parameterized
-    @Test
-    fun onUpdateAmperage_whenInvalid_displayBlanks()
-    {
-        onUpdateAmperage_whenInvalid_displayBlanks(" ")
-        onUpdateAmperage_whenInvalid_displayBlanks("-$KM ")
-        onUpdateAmperage_whenInvalid_displayBlanks("a ")
-    }
-
+    @ParameterizedTest
+    @CsvSource("' '", "-$KM ", "a ")
     fun onUpdateAmperage_whenInvalid_displayBlanks(amperage: String)
     {
         // Given
@@ -550,16 +544,9 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(fragment).display()
     }
 
-    // FIXME-1 Parameterized
-    @Test
-    fun onUpdateKm_whenInvalid_displayBlanks()
-    {
-        onUpdateKm_whenInvalid_displayBlanks(" ")
-        onUpdateKm_whenInvalid_displayBlanks("-$KM ")
-        onUpdateKm_whenInvalid_displayBlanks("a ")
-    }
-
-    private fun onUpdateKm_whenInvalid_displayBlanks(km: String)
+    @ParameterizedTest
+    @CsvSource("' '", "-$KM ", "a ")
+    fun onUpdateKm_whenInvalid_displayBlanks(km: String)
     {
         // Given
         reset(fragment)
@@ -641,23 +628,29 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(fragment).updateVoltageActual(VOLTAGE)
     }
 
-    // FIXME-1 Parameterized
-    @Test
-    fun onUpdateVoltageActual_whenInvalid_displayBlanks()
-    {
-        onUpdateVoltageActual_whenInvalid_displayBlanks(" ")
-        onUpdateVoltageActual_whenInvalid_displayBlanks("-$VOLTAGE_NEW ")
-        onUpdateVoltageActual_whenInvalid_displayBlanks("${WHEEL.voltageMin - 0.1f} ")
-        onUpdateVoltageActual_whenInvalid_displayBlanks("a ")
-    }
-
-    private fun onUpdateVoltageActual_whenInvalid_displayBlanks(voltage: String)
+    @ParameterizedTest
+    @CsvSource("' '", "-$VOLTAGE_NEW ", "a ")
+    fun onUpdateVoltageActual_whenInvalid_displayBlanks(voltage: String)
     {
         // Given
         reset(fragment)
 
         // When
         fragment.onUpdateVoltageActual().invoke(voltage)
+
+        // Then
+        verify(fragment).displayBlanks()
+        verify(fragment, never()).updateVoltageActual(any<Float>())
+    }
+
+    @Test
+    fun onUpdateVoltageActual_whenLowerThanMinimum_displayBlanks()
+    {
+        // Given
+        reset(fragment)
+
+        // When
+        fragment.onUpdateVoltageActual().invoke("${WHEEL.voltageMin - 0.1f} ")
 
         // Then
         verify(fragment).displayBlanks()
@@ -679,16 +672,9 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         verify(fragment).display()
     }
 
-    // FIXME-1 Parameterized
-    @Test
-    fun onUpdateVoltageRequired_whenInvalid_displayBlanks()
-    {
-        onUpdateVoltageRequired_whenInvalid_displayBlanks(" ")
-        onUpdateVoltageRequired_whenInvalid_displayBlanks("-$VOLTAGE ")
-        onUpdateVoltageRequired_whenInvalid_displayBlanks("a ")
-    }
-
-    private fun onUpdateVoltageRequired_whenInvalid_displayBlanks(voltage: String)
+    @ParameterizedTest
+    @CsvSource("' '", "-$VOLTAGE ", "a ")
+    fun onUpdateVoltageRequired_whenInvalid_displayBlanks(voltage: String)
     {
         // Given
         reset(fragment)

@@ -15,7 +15,6 @@ class CalculatorTableTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "4.201f - 100.0f",
             "4.200f - 100.0f",
@@ -23,7 +22,8 @@ class CalculatorTableTest
             "3.710f - 31.25f",
             "3.335f - 0.346f",
             "3.200f - 0.0f",
-        ]
+        ],
+        delimiter = '-'
     )
     fun soE(voltage: Float, expectedSoe: Float)
     {
@@ -36,7 +36,6 @@ class CalculatorTableTest
 
     @ParameterizedTest
     @CsvSource(
-        delimiter = '-',
         value = [
             "98.9f  - 4.187f",
             "95.6f  - 4.150f",
@@ -46,7 +45,8 @@ class CalculatorTableTest
             "100.1f - 4.2f",
             "39f    - 3.769f",
             "70.6f  - 3.926f",
-        ]
+        ],
+        delimiter = '-'
     )
     fun voltage(soE: Float, expectedVoltage: Float)
     {
