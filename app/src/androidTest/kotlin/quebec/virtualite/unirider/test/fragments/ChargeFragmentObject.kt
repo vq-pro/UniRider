@@ -12,14 +12,13 @@ import quebec.virtualite.unirider.commons.android.utils.StepUtils.hasText
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.isDisabled
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.isVisible
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.setText
-import quebec.virtualite.unirider.test.app.TestApp
 import quebec.virtualite.unirider.test.domain.TestDomain.Companion.parseAmps
 import quebec.virtualite.unirider.test.domain.TestDomain.Companion.parseKm
 import quebec.virtualite.unirider.test.domain.TestDomain.Companion.parseVoltage
 import quebec.virtualite.unirider.views.WheelChargeFragment
 import java.lang.Thread.sleep
 
-class ChargeFragmentObject(val app: TestApp): BaseFragmentObject()
+class ChargeFragmentObject : BaseFragmentObject()
 {
     fun changeAmperageTo(amperage: String)
     {

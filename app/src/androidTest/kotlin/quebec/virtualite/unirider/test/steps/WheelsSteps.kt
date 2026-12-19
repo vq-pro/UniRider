@@ -1,9 +1,8 @@
 package quebec.virtualite.unirider.test.steps
 
-import cucumber.api.java.After
-import cucumber.api.java.Before
-import cucumber.api.java.en.Given
 import io.cucumber.datatable.DataTable
+import io.cucumber.java.Before
+import io.cucumber.java.en.Given
 
 class WheelsSteps : BaseSteps()
 {
@@ -11,12 +10,6 @@ class WheelsSteps : BaseSteps()
     override fun beforeScenario()
     {
         super.beforeScenario()
-    }
-
-    @After
-    override fun afterScenario()
-    {
-        super.afterScenario()
     }
 
     @Given("this simulated device:")

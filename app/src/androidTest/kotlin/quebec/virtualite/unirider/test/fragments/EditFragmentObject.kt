@@ -15,13 +15,12 @@ import quebec.virtualite.unirider.commons.android.utils.StepUtils.setChecked
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.setText
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.tableRowsWithoutHeader
 import quebec.virtualite.unirider.database.WheelEntity
-import quebec.virtualite.unirider.test.app.TestApp
 import quebec.virtualite.unirider.views.WheelConfirmationDeleteFragment
 import quebec.virtualite.unirider.views.WheelEditFragment
 
 val UNITS = arrayOf(" km", " Wh", "V", "A", "V/h")
 
-class EditFragmentObject(val app: TestApp): BaseFragmentObject()
+class EditFragmentObject : BaseFragmentObject()
 {
     private val IS_NOT_SOLD = false
     private val IS_SOLD = true

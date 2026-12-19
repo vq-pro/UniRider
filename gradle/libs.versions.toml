@@ -1,20 +1,22 @@
 [versions]
-#FIXME-2 Upgrade to 8.13.2
-agpVersion = "8.6.0"
+#FIXME-2 Upgrade
+agpVersion = "9.4.1"
 androidMaterialVersion = "1.14.0"
 androidxAnnotationVersion = "1.11.0"
 androidxNavigationVersion = "2.10.2"
 assertJVersion = "3.27.7"
 coreVersion = "1.7.0"
-#FIXME-0 Upgrade Cucumber
-cucumberVersion = "4.1.1"
+cucumberVersion = "7.19.0"
+#FIXME-2 Upgrade
+#cucumberPicoVersion = "8.1.0"
+cucumberPicoVersion = "7.19.0"
 espressoVersion = "3.7.0"
 extJUnitVersion = "1.3.0"
 jacksonVersion = "2.23.1"
 jacksonAnnotationVersion = "2.23"
 junitVersion = "6.1.3"
-kotlinVersion = "2.1.0"
-kspVersion = "2.1.0-1.0.29"
+kotlinVersion = "2.3.0"
+kspVersion = "2.3.1"
 mockitoJupiterVersion = "5.25.0"
 mockitoKotlinVersion = "6.4.0"
 roomVersion = "2.8.5"
@@ -41,7 +43,7 @@ androidx-test-rules = { module = "androidx.test:rules", version.ref = "rulesVers
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "runnerVersion" }
 assertJ = { module = "org.assertj:assertj-core", version.ref = "assertJVersion" }
 cucumber-android = { module = "io.cucumber:cucumber-android", version.ref = "cucumberVersion" }
-cucumber-picocontainer = { module = "io.cucumber:cucumber-picocontainer", version.ref = "cucumberVersion" }
+cucumber-picocontainer = { module = "io.cucumber:cucumber-picocontainer", version.ref = "cucumberPicoVersion" }
 jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jacksonAnnotationVersion" }
 jackson-core = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jacksonVersion" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jacksonVersion" }
@@ -90,5 +92,4 @@ mockito = [
 
 [plugins]
 android = { id = "com.android.application" }
-kotlin-android = { id = "org.jetbrains.kotlin.android" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "kspVersion" }

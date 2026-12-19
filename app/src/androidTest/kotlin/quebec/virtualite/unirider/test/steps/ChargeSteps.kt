@@ -1,16 +1,16 @@
 package quebec.virtualite.unirider.test.steps
 
-import cucumber.api.java.After
-import cucumber.api.java.Before
-import cucumber.api.java.en.Then
-import cucumber.api.java.en.When
 import io.cucumber.datatable.DataTable
+import io.cucumber.java.After
+import io.cucumber.java.Before
+import io.cucumber.java.en.Then
+import io.cucumber.java.en.When
 import quebec.virtualite.unirider.bluetooth.sim.BluetoothServicesSim
 import quebec.virtualite.unirider.test.fragments.ChargeFragmentObject
 
 class ChargeSteps : BaseSteps()
 {
-    private val chargeFragment = ChargeFragmentObject(app)
+    private val chargeFragment = ChargeFragmentObject()
 
     @Before
     override fun beforeScenario()
@@ -19,10 +19,8 @@ class ChargeSteps : BaseSteps()
     }
 
     @After
-    override fun afterScenario()
+    fun afterScenario()
     {
-        super.afterScenario()
-
         BluetoothServicesSim.reset()
     }
 

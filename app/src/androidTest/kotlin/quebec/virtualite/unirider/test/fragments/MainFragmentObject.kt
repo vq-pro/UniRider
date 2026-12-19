@@ -14,7 +14,6 @@ import quebec.virtualite.unirider.commons.android.utils.StepUtils.tableHeader
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.tableRows
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.throwAssert
 import quebec.virtualite.unirider.database.WheelEntity
-import quebec.virtualite.unirider.test.app.TestApp
 import quebec.virtualite.unirider.test.domain.TestDomain
 import quebec.virtualite.unirider.test.domain.TestDomain.Companion.formatKm
 import quebec.virtualite.unirider.test.domain.TestDomain.Companion.parseKmNumeric
@@ -22,7 +21,7 @@ import quebec.virtualite.unirider.views.MainFragment
 import quebec.virtualite.unirider.views.WheelRow
 import java.util.stream.Collectors.toList
 
-class MainFragmentObject(val app: TestApp, private val domain: TestDomain): BaseFragmentObject()
+class MainFragmentObject(private val domain: TestDomain) : BaseFragmentObject()
 {
     val FIELD_NAME = ListViewField(R.id.row_name, "name")
     val NEW_WHEEL_ENTRY = "<New>"
@@ -104,7 +103,7 @@ class MainFragmentObject(val app: TestApp, private val domain: TestDomain): Base
                 {
                     NEW_WHEEL_ENTRY ->
                     {
-                        assertThat(mileageWithUnits).isEqualTo("")
+                        assertThat(mileageWithUnits).isNull()
                         WheelRow(0, name, 0)
                     }
 

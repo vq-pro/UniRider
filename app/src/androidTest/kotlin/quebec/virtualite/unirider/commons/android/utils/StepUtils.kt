@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onData
 import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.Espresso.pressBackUnconditionally
 import androidx.test.espresso.UiController
 import androidx.test.espresso.ViewAction
 import androidx.test.espresso.ViewInteraction
@@ -80,6 +81,15 @@ object StepUtils
     {
         poll(message) {
             MatcherAssert.assertThat(getActual.invoke(), matcher)
+        }
+    }
+
+    fun back(nb: Int = 1)
+    {
+        var i = nb
+        while (i-- > 0)
+        {
+            pressBackUnconditionally()
         }
     }
 

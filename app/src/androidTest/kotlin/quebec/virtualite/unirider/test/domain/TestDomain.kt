@@ -45,12 +45,12 @@ class TestDomain(applicationContext: Context)
         fun parseKm(km: String): String =
             km.substringBefore(SUFFIX_KM)
 
-        fun parseKmNumeric(km: String): Int =
-            if (km.endsWith(SUFFIX_KM))
+        fun parseKmNumeric(km: String?): Int =
+            if (km != null && km.endsWith(SUFFIX_KM))
                 intOf(km.substringBefore(SUFFIX_KM))
             else
             {
-                assertThat(km).isEqualTo("")
+                assertThat(km).isNull()
                 0
             }
 

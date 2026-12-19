@@ -4,6 +4,7 @@ import io.cucumber.datatable.DataTable
 import quebec.virtualite.commons.android.bluetooth.BluetoothDevice
 import quebec.virtualite.unirider.R
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.assertThatField
+import quebec.virtualite.unirider.commons.android.utils.StepUtils.back
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.click
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.getText
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.hasRow
@@ -16,7 +17,6 @@ import quebec.virtualite.unirider.commons.android.utils.StepUtils.selectListView
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.setText
 import quebec.virtualite.unirider.commons.android.utils.StepUtils.tableRows
 import quebec.virtualite.unirider.database.WheelEntity
-import quebec.virtualite.unirider.test.app.TestApp
 import quebec.virtualite.unirider.test.domain.TestDomain
 import quebec.virtualite.unirider.test.domain.TestDomain.Companion.parseKm
 import quebec.virtualite.unirider.test.domain.TestDomain.Companion.parsePercentage
@@ -26,7 +26,7 @@ import quebec.virtualite.unirider.views.WheelRow
 import quebec.virtualite.unirider.views.WheelScanFragment
 import quebec.virtualite.unirider.views.WheelViewFragment
 
-class ViewFragmentObject(val app: TestApp, private val domain: TestDomain): BaseFragmentObject()
+class ViewFragmentObject(private val domain: TestDomain) : BaseFragmentObject()
 {
     private var expectedDeviceName: String = ""
     private val expectedLiveWheelMileage = HashMap<String, Int>()
@@ -41,7 +41,7 @@ class ViewFragmentObject(val app: TestApp, private val domain: TestDomain): Base
         click(R.id.button_connect)
         assertThatField(R.id.devices, hasRow(BluetoothDevice(deviceName, deviceAddr)))
 
-        app.back()
+        back()
         validateView()
     }
 

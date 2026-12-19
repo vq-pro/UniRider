@@ -1,30 +1,24 @@
 package quebec.virtualite.unirider.test.steps
 
-import cucumber.api.java.After
-import cucumber.api.java.Before
-import cucumber.api.java.en.Then
-import cucumber.api.java.en.When
 import io.cucumber.datatable.DataTable
+import io.cucumber.java.Before
+import io.cucumber.java.en.Then
+import io.cucumber.java.en.When
+import quebec.virtualite.unirider.commons.android.utils.StepUtils.back
 import quebec.virtualite.unirider.test.fragments.EditFragmentObject
 import quebec.virtualite.unirider.test.fragments.MainFragmentObject
 import quebec.virtualite.unirider.test.fragments.ViewFragmentObject
 
 class MainScreenSteps : BaseSteps()
 {
-    private val editFragment = EditFragmentObject(app)
-    private val mainFragment = MainFragmentObject(app, domain)
-    private val viewFragment = ViewFragmentObject(app, domain)
+    private val editFragment = EditFragmentObject()
+    private val mainFragment = MainFragmentObject(domain)
+    private val viewFragment = ViewFragmentObject(domain)
 
     @Before
     override fun beforeScenario()
     {
         super.beforeScenario()
-    }
-
-    @After
-    override fun afterScenario()
-    {
-        super.afterScenario()
     }
 
     @When("I add a new wheel")
@@ -43,7 +37,7 @@ class MainScreenSteps : BaseSteps()
     @When("I go back to the main view")
     fun goBackToMainView()
     {
-        app.back()
+        back()
         mainFragment.validateView()
     }
 

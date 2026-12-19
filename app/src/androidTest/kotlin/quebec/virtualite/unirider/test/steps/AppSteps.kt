@@ -1,30 +1,42 @@
 package quebec.virtualite.unirider.test.steps
 
-import cucumber.api.java.After
-import cucumber.api.java.Before
-import cucumber.api.java.en.Given
-import cucumber.api.java.en.When
+import io.cucumber.java.After
+import io.cucumber.java.Before
+import io.cucumber.java.en.Given
+import io.cucumber.java.en.When
 import quebec.virtualite.commons.android.utils.DateUtils.Companion.simulateNow
+import quebec.virtualite.unirider.commons.android.test.TestApp
+import quebec.virtualite.unirider.views.MainActivity
 
-class AppSteps : BaseSteps() {
+class AppSteps : BaseSteps()
+{
+    companion object
+    {
+        @JvmStatic
+        internal val app = TestApp(MainActivity::class.java)
+    }
 
     @Before
-    override fun beforeScenario() {
+    override fun beforeScenario()
+    {
         super.beforeScenario()
     }
 
     @After
-    override fun afterScenario() {
-        super.afterScenario()
+    fun afterScenario()
+    {
+        app.close()
     }
 
     @When("I start the app")
-    fun startApp() {
+    fun startApp()
+    {
         app.start()
     }
 
     @Given("^the current time is (.*?)$")
-    fun givenCurrentTimeIs(currentTime: String) {
+    fun givenCurrentTimeIs(currentTime: String)
+    {
         simulateNow(currentTime)
     }
 }

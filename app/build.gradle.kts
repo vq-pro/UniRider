@@ -3,7 +3,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
 }
 
@@ -18,8 +17,7 @@ android {
         buildConfig = true
     }
 
-    //noinspection GradleDependency
-    compileSdk = 35
+    compileSdk = 37
 
     compileOptions {
         sourceCompatibility = VERSION_17
@@ -28,17 +26,15 @@ android {
 
     defaultConfig {
         minSdk = 28
-        //noinspection EditedTargetSdkVersion,OldTargetApi
-        targetSdk = 35
+        //noinspection EditedTargetSdkVersion
+        targetSdk = 37
 
         applicationId = "quebec.virtualite.unirider"
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
         testApplicationId = "quebec.virtualite.unirider.test"
-        testInstrumentationRunner = "quebec.virtualite.unirider.test.CucumberInstrumentationRunner"
+        testInstrumentationRunner = "io.cucumber.android.runner.CucumberAndroidJUnitRunner"
 
 //        FIXME-2 Necessary?
 //        javaCompileOptions {
