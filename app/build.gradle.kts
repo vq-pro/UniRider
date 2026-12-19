@@ -35,13 +35,6 @@ android {
 
         testApplicationId = "quebec.virtualite.unirider.test"
         testInstrumentationRunner = "io.cucumber.android.runner.CucumberAndroidJUnitRunner"
-
-//        FIXME-2 Necessary?
-//        javaCompileOptions {
-//            annotationProcessorOptions {
-//                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
-//            }
-//        }
     }
 
     buildTypes {
@@ -70,29 +63,13 @@ android {
         }
 
         create("integration") {
-            buildConfigField("String", "SCENARIOS", "\"~@End2End\"")
+            buildConfigField("String", "SCENARIOS", "\"not @End2End\"")
 
             buildConfigField("Boolean", "BLUETOOTH_ACTUAL", "false")
 
             // Backend is mocked
             buildConfigField("String", "SERVER_BASE_URL", "\"http://localhost:8080\"")
             buildConfigField("Boolean", "SERVER_ACTUAL", "false")
-        }
-    }
-
-    sourceSets {
-        getByName("androidTest") {
-            assets.srcDirs("src/androidTest/assets")
-            java.srcDirs("src/androidTest/kotlin")
-        }
-
-        getByName("main") {
-            assets.srcDirs("src/main/res")
-            java.srcDirs("src/main/kotlin")
-        }
-
-        getByName("test") {
-            java.srcDirs("src/test/kotlin")
         }
     }
 
@@ -104,6 +81,22 @@ android {
         resources.excludes.add("META-INF/*.md")
         resources.excludes.add("META-INF/*.txt")
         resources.merges.add("META-INF/services/*")
+    }
+
+    sourceSets {
+        getByName("androidTest") {
+            assets.directories += "src/androidTest/assets"
+            kotlin.directories += "src/androidTest/kotlin"
+        }
+
+        getByName("main") {
+            assets.directories += "src/main/res"
+            kotlin.directories += "src/main/kotlin"
+        }
+
+        getByName("test") {
+            kotlin.directories += "src/test/kotlin"
+        }
     }
 
     testCoverage {

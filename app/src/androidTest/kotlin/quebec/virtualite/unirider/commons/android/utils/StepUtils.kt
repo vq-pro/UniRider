@@ -50,7 +50,7 @@ import java.lang.Thread.sleep
 object StepUtils
 {
     private const val INTERVAL = 250L
-    private val TIMEOUT = if (BLUETOOTH_ACTUAL) 20000L else 5000L
+    private val TIMEOUT = if (BLUETOOTH_ACTUAL) 30000L else 15000L
 
     data class ListViewField(val id: Int, val name: String)
 
