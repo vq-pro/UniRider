@@ -2,9 +2,9 @@ import org.gradle.api.JavaVersion.VERSION_17
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("com.google.devtools.ksp")
+    alias(libs.plugins.android)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
 }
 
 kotlin {
@@ -40,6 +40,7 @@ android {
         testApplicationId = "quebec.virtualite.unirider.test"
         testInstrumentationRunner = "quebec.virtualite.unirider.test.CucumberInstrumentationRunner"
 
+//        FIXME-2 Necessary?
 //        javaCompileOptions {
 //            annotationProcessorOptions {
 //                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
@@ -107,6 +108,10 @@ android {
         resources.excludes.add("META-INF/*.md")
         resources.excludes.add("META-INF/*.txt")
         resources.merges.add("META-INF/services/*")
+    }
+
+    testCoverage {
+        jacocoVersion = "0.8.15"
     }
 
     testOptions {

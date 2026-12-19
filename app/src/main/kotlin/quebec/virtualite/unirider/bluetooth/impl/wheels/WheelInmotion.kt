@@ -19,7 +19,7 @@ class WheelInmotion(gatt: BluetoothGatt) : WheelBase(gatt) {
             return false
         }
 
-        // FIXME-2 Complete Inmotion data decoding
+        // FIXME-3 Complete Inmotion data decoding
 
         val data2 = byteArrayOf(
             0xAA.toByte(), 0xAA.toByte(),

@@ -6,11 +6,8 @@ buildscript {
     }
 
     dependencies {
-        val agpVersion = "8.6.0"
-        val kotlinVersion = "2.1.0"
-
-        classpath ("com.android.tools.build:gradle:$agpVersion")
-        classpath ("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion")
+        classpath(libs.android.agp)
+        classpath(libs.kotlin.gradle.plugin)
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
@@ -18,8 +15,7 @@ buildscript {
 }
 
 plugins {
-    // noinspection GradleDependency
-    id("com.google.devtools.ksp") version "2.1.0-1.0.29" apply false
+    alias(libs.plugins.ksp) apply false
 }
 
 allprojects {
@@ -30,6 +26,7 @@ allprojects {
 }
 
 tasks.register<Delete>("clean") {
+    description = "clean"
     delete(rootProject.layout.buildDirectory)
 }
 

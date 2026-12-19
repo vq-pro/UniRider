@@ -12,24 +12,26 @@ import quebec.virtualite.unirider.R
 import quebec.virtualite.unirider.database.WheelEntity
 import java.util.stream.Collectors.toList
 
-class MainFragment : BaseFragment() {
-
+class MainFragment : BaseFragment()
+{
     private val SOLD_ENTRY = "<Sold>"
     private val NEW_ENTRY = "<New>"
-
-    internal val wheelList = ArrayList<WheelRow>()
 
     lateinit var lvWheels: ListView
     lateinit var textTotalMileage: TextView
 
-    var labelKm = ""
-    var showSoldWheels = false
+    internal val wheelList = ArrayList<WheelRow>()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    internal var labelKm = ""
+    internal var showSoldWheels = false
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View?
+    {
         return inflater.inflate(R.layout.main_fragment, container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    {
         super.onViewCreated(view, savedInstanceState)
 
         lvWheels = view.findViewById(R.id.wheels)!!
@@ -49,7 +51,8 @@ class MainFragment : BaseFragment() {
         textName?.text = item.name()
 
         val textMileage = view.findViewById<TextView?>(R.id.row_mileage)
-        textMileage?.text = when {
+        textMileage?.text = when
+        {
             item.name() == NEW_ENTRY -> ""
             item.name() == SOLD_ENTRY && item.mileage() == 0 -> ""
             else -> "${item.mileage()} $labelKm"
@@ -57,7 +60,8 @@ class MainFragment : BaseFragment() {
     }
 
     fun onSelectWheel() = { _: View, index: Int ->
-        when (wheelList[index].name()) {
+        when (wheelList[index].name())
+        {
             NEW_ENTRY -> addWheel()
             SOLD_ENTRY -> toggleSoldWheels()
             else -> viewWheel(wheelList[index])
@@ -65,24 +69,29 @@ class MainFragment : BaseFragment() {
     }
 
     @SuppressLint("SetTextI18n")
-    internal fun showWheels() {
+    internal fun showWheels()
+    {
         external.runDB { db ->
             val wheels = db.getWheels()
             var activeWheelList = getSortedWheelItems(wheels.filter { !it.isSold })
             val soldWheels = getSortedWheelItems(wheels.filter { it.isSold })
 
-            if (soldWheels.isNotEmpty()) {
-                if (showSoldWheels) {
+            if (soldWheels.isNotEmpty())
+            {
+                if (showSoldWheels)
+                {
                     activeWheelList = addTo(
                         activeWheelList,
                         WheelRow(0, SOLD_ENTRY, 0),
                     )
-                    for (soldWheel in soldWheels) {
+                    for (soldWheel in soldWheels)
+                    {
                         activeWheelList = addTo(
                             activeWheelList, WheelRow(soldWheel.id(), "- " + soldWheel.name(), soldWheel.mileage())
                         )
                     }
-                } else {
+                } else
+                {
                     activeWheelList = addTo(
                         activeWheelList,
                         WheelRow(0, SOLD_ENTRY, soldWheels.sumOf { it.mileage() }),
@@ -98,12 +107,14 @@ class MainFragment : BaseFragment() {
         }
     }
 
-    private fun addWheel() {
+    private fun addWheel()
+    {
         wheel = null
         fragments.navigateTo(R.id.action_MainFragment_to_WheelEditFragment)
     }
 
-    private fun getSortedWheelItems(wheelList: List<WheelEntity>): List<WheelRow> {
+    private fun getSortedWheelItems(wheelList: List<WheelEntity>): List<WheelRow>
+    {
         return wheelList.stream().map { wheel -> WheelRow(wheel.id, wheel.name, wheel.totalMileage()) }
             .sorted(sortWheelsByMileageDescAndNameAsc()).collect(toList())
     }
@@ -114,13 +125,15 @@ class MainFragment : BaseFragment() {
         else rowA.name().compareTo(rowB.name())
     }
 
-    private fun toggleSoldWheels() {
+    private fun toggleSoldWheels()
+    {
         wheel = null
         showSoldWheels = !showSoldWheels
         showWheels()
     }
 
-    private fun viewWheel(wheelRow: WheelRow) {
+    private fun viewWheel(wheelRow: WheelRow)
+    {
         external.runDB { db ->
             wheel = db.getWheel(wheelRow.id())
             fragments.navigateTo(R.id.action_MainFragment_to_WheelViewFragment)

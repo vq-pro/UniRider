@@ -1,6 +1,6 @@
 package quebec.virtualite.unirider.bluetooth.impl.wheels;
 
-// FIXME-2 Cleanup when Inmotion is done
+// FIXME-3 Cleanup when Inmotion is done
 public class Tester {
 
     static int intFromBytes(byte[] bytes, int starting) {

@@ -1,16 +1,20 @@
 [versions]
+#FIXME-2 Upgrade to 8.13.2
+agpVersion = "8.6.0"
 androidMaterialVersion = "1.14.0"
 androidxAnnotationVersion = "1.11.0"
 androidxNavigationVersion = "2.10.2"
 assertJVersion = "3.27.7"
 coreVersion = "1.7.0"
+#FIXME-0 Upgrade Cucumber
 cucumberVersion = "4.1.1"
-cucumberPicoVersion = "4.1.1"
 espressoVersion = "3.7.0"
 extJUnitVersion = "1.3.0"
-jacksonVersion = "2.23.0"
+jacksonVersion = "2.23.1"
 jacksonAnnotationVersion = "2.23"
 junitVersion = "6.1.3"
+kotlinVersion = "2.1.0"
+kspVersion = "2.1.0-1.0.29"
 mockitoJupiterVersion = "5.25.0"
 mockitoKotlinVersion = "6.4.0"
 roomVersion = "2.8.5"
@@ -19,6 +23,7 @@ runnerVersion = "1.7.0"
 supportAnnotationsVersion = "28.0.0"
 
 [libraries]
+android-agp = { module = "com.android.tools.build:gradle", version.ref = "agpVersion" }
 android-material = { module = "com.google.android.material:material", version.ref = "androidMaterialVersion" }
 android-support-annotations = { module = "com.android.support:support-annotations", version.ref = "supportAnnotationsVersion" }
 androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "androidxAnnotationVersion" }
@@ -36,7 +41,7 @@ androidx-test-rules = { module = "androidx.test:rules", version.ref = "rulesVers
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "runnerVersion" }
 assertJ = { module = "org.assertj:assertj-core", version.ref = "assertJVersion" }
 cucumber-android = { module = "io.cucumber:cucumber-android", version.ref = "cucumberVersion" }
-cucumber-picocontainer = { module = "io.cucumber:cucumber-picocontainer", version.ref = "cucumberPicoVersion" }
+cucumber-picocontainer = { module = "io.cucumber:cucumber-picocontainer", version.ref = "cucumberVersion" }
 jackson-annotations = { module = "com.fasterxml.jackson.core:jackson-annotations", version.ref = "jacksonAnnotationVersion" }
 jackson-core = { module = "com.fasterxml.jackson.core:jackson-core", version.ref = "jacksonVersion" }
 jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version.ref = "jacksonVersion" }
@@ -46,14 +51,14 @@ junit-platform-engine = { module = "org.junit.platform:junit-platform-engine", v
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitVersion" }
 mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockitoJupiterVersion" }
 mockito-kotlin = { module = "org.mockito.kotlin:mockito-kotlin", version.ref = "mockitoKotlinVersion" }
+kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlinVersion" }
 
 [bundles]
 android = [
     "android-material",
     "androidx-annotation",
     "androidx-navigation-fragment-ktx",
-    "androidx-navigation-ui-ktx",
-]
+    "androidx-navigation-ui-ktx"]
 android-test = [
     "android-support-annotations",
     "androidx-test-core",
@@ -62,28 +67,28 @@ android-test = [
     "androidx-test-junit",
     "androidx-test-junit-ktx",
     "androidx-test-rules",
-    "androidx-test-runner",
+    "androidx-test-runner"]
+#    FIXME-2 Necessary?
     # androidTestImplementation 'com.android.support.test:rules:1.0.2'
-]
 cucumber = [
     "cucumber-android",
-    "cucumber-picocontainer",
-]
+    "cucumber-picocontainer"]
 database = [
     "androidx-room-ktx",
-    "androidx-room-runtime",
-]
+    "androidx-room-runtime"]
 jackson = [
     "jackson-annotations",
     "jackson-core",
-    "jackson-databind",
-]
+    "jackson-databind"]
 junit = [
     "junit-jupiter",
     "junit-platform-engine",
-    "junit-platform-launcher",
-]
+    "junit-platform-launcher"]
 mockito = [
     "mockito-junit-jupiter",
-    "mockito-kotlin",
-]
+    "mockito-kotlin"]
+
+[plugins]
+android = { id = "com.android.application" }
+kotlin-android = { id = "org.jetbrains.kotlin.android" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "kspVersion" }
