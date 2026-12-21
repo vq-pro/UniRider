@@ -50,6 +50,10 @@ android {
 
     flavorDimensions.add("version")
 
+    lint {
+        abortOnError = false
+    }
+
     productFlavors {
         create("end2end") {
             buildConfigField("String", "SCENARIOS", "\"@End2End\"")
@@ -71,10 +75,6 @@ android {
             buildConfigField("String", "SERVER_BASE_URL", "\"http://localhost:8080\"")
             buildConfigField("Boolean", "SERVER_ACTUAL", "false")
         }
-    }
-
-    lint {
-        abortOnError = false
     }
 
     packaging {

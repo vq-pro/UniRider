@@ -1,5 +1,7 @@
 package quebec.virtualite.unirider.test
 
+import quebec.virtualite.unirider.BuildConfig
+
 @Suppress("DEPRECATION")
 @io.cucumber.junit.CucumberOptions(
     features = ["features"],
