@@ -1,10 +1,12 @@
 package quebec.virtualite.commons.android.views
 
 import android.app.ProgressDialog
+import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import quebec.virtualite.commons.android.views.CommonFragment.Companion.ID_PARAMETER_NAME
 
 class CommonFragmentServices(val fragment: CommonFragment<*>, private val idStringPleaseWait: Int) {
 
@@ -32,8 +34,15 @@ class CommonFragmentServices(val fragment: CommonFragment<*>, private val idStri
         }
     }
 
-    fun navigateTo(id: Int) {
-        runUI { fragment.findNavController().navigate(id) }
+    fun navigateTo(idAction: Int) {
+        runUI { fragment.findNavController().navigate(idAction) }
+    }
+
+    fun navigateTo(idAction: Int, idEntity: Long) {
+        runUI {
+            val bundle = bundleOf(ID_PARAMETER_NAME to idEntity)
+            fragment.findNavController().navigate(idAction, bundle)
+        }
     }
 
     fun runBackground(function: () -> Unit) {

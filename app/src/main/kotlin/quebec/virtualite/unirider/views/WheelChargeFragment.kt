@@ -10,19 +10,20 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.core.view.isVisible
 import com.google.android.material.switchmaterial.SwitchMaterial
-import quebec.virtualite.commons.android.utils.DateUtils
 import quebec.virtualite.commons.android.utils.NumberUtils.floatOf
 import quebec.virtualite.commons.android.utils.NumberUtils.isNumeric
 import quebec.virtualite.commons.android.utils.NumberUtils.round
 import quebec.virtualite.unirider.R
 import quebec.virtualite.unirider.services.CalculatorService
+import quebec.virtualite.unirider.utils.DateUtils
 import java.time.format.DateTimeFormatter
 import kotlin.math.min
 import kotlin.math.roundToInt
 
 private val DTF = DateTimeFormatter.ofPattern("HH:mm")
 
-class WheelChargeFragment : BaseFragment() {
+class WheelChargeFragment : BaseFragment()
+{
 
     internal lateinit var buttonConnect: Button
     internal lateinit var editAmperage: EditText
@@ -45,11 +46,13 @@ class WheelChargeFragment : BaseFragment() {
     internal var calculatorService = CalculatorService()
     internal val dateUtils = DateUtils()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View?
+    {
         return inflater.inflate(R.layout.wheel_charge_fragment, container, false)
     }
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?)
+    {
         super.onViewCreated(view, savedInstanceState)
 
         buttonConnect = view.findViewById(R.id.button_connect_charge)
@@ -97,7 +100,7 @@ class WheelChargeFragment : BaseFragment() {
         }
     }
 
-    fun onToggleFullCharge() = { useFullCharge: Boolean ->
+    fun onToggleFullCharge() = { _: View, useFullCharge: Boolean ->
         display()
     }
 
@@ -108,7 +111,8 @@ class WheelChargeFragment : BaseFragment() {
 
     fun onUpdateKm() = { km: String ->
         if (!isNumeric(km)) displayBlanks()
-        else {
+        else
+        {
             switchFullCharge.isChecked = false
             editVoltageRequired.setText("")
             display()
@@ -116,10 +120,13 @@ class WheelChargeFragment : BaseFragment() {
     }
 
     fun onUpdateVoltageActual() = { voltage: String ->
-        if (isNumeric(voltage) && floatOf(voltage) >= wheel!!.voltageMin) {
+        if (isNumeric(voltage) && floatOf(voltage) >= wheel!!.voltageMin)
+        {
             updateVoltageActual(floatOf(voltage))
 
-            if (switchFullCharge.isChecked || !widgets.getText(editKm).isEmpty() || !widgets.getText(editVoltageRequired).isEmpty())
+            if (switchFullCharge.isChecked || !widgets.getText(editKm)
+                    .isEmpty() || !widgets.getText(editVoltageRequired).isEmpty()
+            )
 
                 display()
             else displayBlanks()
@@ -128,8 +135,10 @@ class WheelChargeFragment : BaseFragment() {
     }
 
     fun onUpdateVoltageRequired() = { voltage: String ->
-        when {
-            isNumeric(voltage) -> {
+        when
+        {
+            isNumeric(voltage) ->
+            {
                 switchFullCharge.isChecked = false
                 editKm.setText("")
 
@@ -140,12 +149,14 @@ class WheelChargeFragment : BaseFragment() {
         }
     }
 
-    internal fun display() {
+    internal fun display()
+    {
         if (chargerOffset == null) return
 
         val voltageTarget = onCharge(getVoltageRequired())
         if (voltageTarget <= cacheVoltageActual!!) displayGo()
-        else {
+        else
+        {
             val diff = round(voltageTarget - cacheVoltageActual!!)
             val chargeRateMultiplier = getAmperage() / wheel!!.chargeAmperage
             val rawHours = diff / (chargeRateMultiplier * wheel!!.chargeRate)
@@ -154,7 +165,8 @@ class WheelChargeFragment : BaseFragment() {
         }
     }
 
-    internal fun displayBlanks() {
+    internal fun displayBlanks()
+    {
         textEstimatedDiff.text = ""
         textEstimatedTime.text = ""
         textVoltageRequired.text = ""
@@ -164,25 +176,29 @@ class WheelChargeFragment : BaseFragment() {
     }
 
     @SuppressLint("SetTextI18n")
-    internal fun displayEstimates(voltageDiff: Float, rawHours: Float) {
+    internal fun displayEstimates(voltageDiff: Float, rawHours: Float)
+    {
         textVoltageTargetDiff.text = "V (+$voltageDiff)"
         textEstimatedDiff.text = estimatedDiff(rawHours)
         textEstimatedTime.text = estimatedTime(rawHours)
     }
 
     @SuppressLint("SetTextI18n")
-    internal fun displayGo() {
+    internal fun displayGo()
+    {
         textVoltageTargetDiff.text = "V"
         textEstimatedTime.text = "Go!"
         textEstimatedDiff.text = ""
     }
 
     @SuppressLint("DefaultLocale")
-    internal fun estimatedDiff(rawHours: Float): String {
+    internal fun estimatedDiff(rawHours: Float): String
+    {
         val hours = rawHours.toInt()
         val minutes = ((rawHours - hours) * 60).roundToInt()
 
-        val remainingDuration = when {
+        val remainingDuration = when
+        {
             hours == 0 && minutes == 0 -> ""
             hours == 0 -> "(${minutes}m)"
             minutes == 0 -> "(${hours}h)"
@@ -193,7 +209,8 @@ class WheelChargeFragment : BaseFragment() {
     }
 
     @SuppressLint("DefaultLocale")
-    internal fun estimatedTime(rawHours: Float): String {
+    internal fun estimatedTime(rawHours: Float): String
+    {
         val hours = rawHours.toInt()
         val minutes = ((rawHours - hours) * 60).roundToInt()
 
@@ -202,10 +219,12 @@ class WheelChargeFragment : BaseFragment() {
         return DTF.format(time)
     }
 
-    internal fun getAmperage(): Float {
+    internal fun getAmperage(): Float
+    {
         var amperageString = widgets.getText(editAmperage)
 
-        if (amperageString.isEmpty()) {
+        if (amperageString.isEmpty())
+        {
             amperageString = stripZeroDecimals(wheel!!.chargeAmperage)
             editAmperage.setText(amperageString)
         }
@@ -213,20 +232,26 @@ class WheelChargeFragment : BaseFragment() {
         return round(floatOf(amperageString))
     }
 
-    internal fun getVoltageRequired(): Float {
+    internal fun getVoltageRequired(): Float
+    {
         val fieldVoltageRequired = widgets.getText(editVoltageRequired)
-        val voltageRequired = when {
-            switchFullCharge.isChecked -> {
+        val voltageRequired = when
+        {
+            switchFullCharge.isChecked ->
+            {
                 offCharge(calculatorService.requiredVoltageFull(wheel!!))
             }
 
-            !fieldVoltageRequired.isEmpty() -> {
+            !fieldVoltageRequired.isEmpty() ->
+            {
                 round(floatOf(fieldVoltageRequired))
             }
 
-            else -> {
+            else ->
+            {
                 val km = floatOf(widgets.getText(editKm))
-                val voltageRequired = calculatorService.requiredVoltageOffCharger(wheel!!, chargeContext.voltage, chargeContext.km, km)
+                val voltageRequired =
+                    calculatorService.requiredVoltageOffCharger(wheel!!, chargeContext.voltage, chargeContext.km, km)
 
                 min(voltageRequired, offCharge(wheel!!.voltageFull))
             }
@@ -237,16 +262,19 @@ class WheelChargeFragment : BaseFragment() {
         return voltageRequired
     }
 
-    internal fun updateVoltageActual(voltage: Float) {
+    internal fun updateVoltageActual(voltage: Float)
+    {
         cacheVoltageActual = voltage
 
-        if (chargerOffset == null) {
+        if (chargerOffset == null)
+        {
             fragments.runUI { textChargeWarning.isVisible = false }
             chargerOffset = round(cacheVoltageActual!! - chargeContext.voltage)
         }
     }
 
-    private fun displayVoltageTargetAndRequired(voltageRequired: Float) {
+    private fun displayVoltageTargetAndRequired(voltageRequired: Float)
+    {
         textVoltageTarget.setText("${onCharge(voltageRequired)}")
         textVoltageRequired.setText("$voltageRequired")
         textVoltageRequiredDiff.setText("V (-$chargerOffset)")

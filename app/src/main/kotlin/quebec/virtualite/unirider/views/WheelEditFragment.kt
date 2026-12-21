@@ -123,7 +123,7 @@ class WheelEditFragment : BaseFragment()
         fragments.navigateBack()
     }
 
-    fun onToggleSold() = { newSold: Boolean ->
+    fun onToggleSold() = { _: View, newSold: Boolean ->
         updatedWheel = updatedWheel.copy(isSold = newSold)
         enableSaveIfChanged()
     }

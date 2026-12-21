@@ -1,4 +1,4 @@
-package quebec.virtualite.unirider.commons.android.utils
+package quebec.virtualite.commons.android.utils
 
 import android.content.Context
 import android.view.View
@@ -42,7 +42,6 @@ import org.hamcrest.Matchers.isA
 import org.hamcrest.Matchers.not
 import org.junit.Assert.fail
 import quebec.virtualite.commons.android.utils.StringUtils.isBlank
-import quebec.virtualite.unirider.BuildConfig.BLUETOOTH_ACTUAL
 import java.lang.System.currentTimeMillis
 import java.lang.Thread.sleep
 
@@ -50,7 +49,7 @@ import java.lang.Thread.sleep
 object StepUtils
 {
     private const val INTERVAL = 250L
-    private val TIMEOUT = if (BLUETOOTH_ACTUAL) 30000L else 15000L
+    private val TIMEOUT = 15000L
 
     data class ListViewField(val id: Int, val name: String)
 

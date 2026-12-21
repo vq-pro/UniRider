@@ -182,7 +182,7 @@ open class FragmentTestBase(fragmentType: Class<*>)
 
     fun verifyOnToggleSwitch(mockedField: SwitchMaterial)
     {
-        argumentCaptor<(Boolean) -> Unit>().apply {
+        argumentCaptor<(View, Boolean) -> Unit>().apply {
             verify(mockedWidgets).setOnCheckedChangeListener(eq(mockedField), capture())
             assertThat(firstValue.javaClass.simpleName).contains(fragmentClass)
         }

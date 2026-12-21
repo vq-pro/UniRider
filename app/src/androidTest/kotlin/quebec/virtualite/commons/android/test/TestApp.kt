@@ -1,4 +1,4 @@
-package quebec.virtualite.unirider.commons.android.test
+package quebec.virtualite.commons.android.test
 
 import android.Manifest.permission.BLUETOOTH_SCAN
 import android.content.pm.PackageInfo

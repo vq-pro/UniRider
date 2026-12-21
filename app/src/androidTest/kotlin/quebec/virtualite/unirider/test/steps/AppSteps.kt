@@ -4,8 +4,8 @@ import io.cucumber.java.After
 import io.cucumber.java.Before
 import io.cucumber.java.en.Given
 import io.cucumber.java.en.When
-import quebec.virtualite.commons.android.utils.DateUtils.Companion.simulateNow
-import quebec.virtualite.unirider.commons.android.test.TestApp
+import quebec.virtualite.commons.android.test.TestApp
+import quebec.virtualite.unirider.utils.DateUtils.Companion.simulateNow
 import quebec.virtualite.unirider.views.MainActivity
 
 class AppSteps : BaseSteps()

@@ -23,7 +23,7 @@ import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Spy
 import org.mockito.junit.jupiter.MockitoExtension
 import org.mockito.kotlin.any
-import quebec.virtualite.commons.android.utils.DateUtils.Companion.simulateNow
+import quebec.virtualite.unirider.utils.DateUtils.Companion.simulateNow
 import quebec.virtualite.commons.android.utils.NumberUtils.round
 import quebec.virtualite.unirider.R
 import quebec.virtualite.unirider.bluetooth.WheelInfo
@@ -482,7 +482,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         doNothing().`when`(fragment).display()
 
         // When
-        fragment.onToggleFullCharge().invoke(false)
+        fragment.onToggleFullCharge().invoke(mockedView, false)
 
         // Then
         verify(fragment).display()
@@ -495,7 +495,7 @@ class WheelChargeFragmentTest : FragmentTestBase(WheelChargeFragment::class.java
         doNothing().`when`(fragment).display()
 
         // When
-        fragment.onToggleFullCharge().invoke(true)
+        fragment.onToggleFullCharge().invoke(mockedView, true)
 
         // Then
         verify(fragment).display()

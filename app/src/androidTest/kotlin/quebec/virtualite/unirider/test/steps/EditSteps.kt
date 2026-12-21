@@ -6,8 +6,8 @@ import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
 import org.assertj.core.api.Assertions.assertThat
 import org.hamcrest.Matchers.equalTo
-import quebec.virtualite.unirider.commons.android.utils.StepUtils.assertThatPolling
-import quebec.virtualite.unirider.commons.android.utils.StepUtils.pollValue
+import quebec.virtualite.commons.android.utils.StepUtils.assertThatPolling
+import quebec.virtualite.commons.android.utils.StepUtils.pollValue
 import quebec.virtualite.unirider.test.fragments.EditFragmentObject
 import quebec.virtualite.unirider.test.fragments.MainFragmentObject
 

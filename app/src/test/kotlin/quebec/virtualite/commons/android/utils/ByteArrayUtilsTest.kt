@@ -3,14 +3,14 @@ package quebec.virtualite.commons.android.utils
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.ExtendWith
-import org.mockito.InjectMocks
+import org.mockito.Spy
 import org.mockito.junit.jupiter.MockitoExtension
 
 @ExtendWith(MockitoExtension::class)
 class ByteArrayUtilsTest
 {
-    @InjectMocks
-    lateinit var utils: ByteArrayUtils
+    @Spy
+    private lateinit var utils: ByteArrayUtils
 
     @Test
     fun byteArrayInt2()

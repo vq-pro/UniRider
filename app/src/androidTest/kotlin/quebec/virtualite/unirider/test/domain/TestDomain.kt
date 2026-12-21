@@ -7,8 +7,8 @@ import quebec.virtualite.commons.android.bluetooth.BluetoothDevice
 import quebec.virtualite.commons.android.utils.NumberUtils.floatOf
 import quebec.virtualite.commons.android.utils.NumberUtils.intOf
 import quebec.virtualite.unirider.bluetooth.sim.BluetoothServicesSim
-import quebec.virtualite.unirider.commons.android.utils.StepUtils.tableHeader
-import quebec.virtualite.unirider.commons.android.utils.StepUtils.tableRows
+import quebec.virtualite.commons.android.utils.StepUtils.tableHeader
+import quebec.virtualite.commons.android.utils.StepUtils.tableRows
 import quebec.virtualite.unirider.database.WheelEntity
 import quebec.virtualite.unirider.database.impl.WheelDbImpl
 import java.lang.Integer.parseInt

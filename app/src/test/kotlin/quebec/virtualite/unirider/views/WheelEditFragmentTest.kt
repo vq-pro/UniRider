@@ -281,7 +281,7 @@ class WheelEditFragmentTest : FragmentTestBase(WheelEditFragment::class.java)
         initUpdate()
 
         // When
-        fragment.onToggleSold().invoke(SOLD)
+        fragment.onToggleSold().invoke(mockedView, SOLD)
 
         // Then
         verify(fragment).enableSaveIfChanged()

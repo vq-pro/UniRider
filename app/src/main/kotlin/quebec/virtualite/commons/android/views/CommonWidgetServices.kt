@@ -1,9 +1,13 @@
 package quebec.virtualite.commons.android.views
 
+//noinspection SuspiciousImport
+import android.R
+import android.content.Context.INPUT_METHOD_SERVICE
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.AdapterView.OnItemSelectedListener
 import android.widget.ArrayAdapter
@@ -13,6 +17,7 @@ import android.widget.Spinner
 import android.widget.TextView
 import com.google.android.material.switchmaterial.SwitchMaterial
 import quebec.virtualite.commons.android.utils.CollectionUtils.setList
+import quebec.virtualite.commons.android.utils.EspressoUtils.isRunningEspressoTest
 import quebec.virtualite.commons.android.views.impl.CustomListAdapter
 
 class CommonWidgetServices {
@@ -78,14 +83,27 @@ class CommonWidgetServices {
         }
     }
 
+    fun setFocus(editText: EditText)
+    {
+        if (isRunningEspressoTest()) return
+
+        editText.postDelayed({
+            editText.requestFocus()
+
+            val imm = editText.context?.getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager?
+            imm?.showSoftInput(editText, 0)
+        }, 200)
+    }
+
     fun <T> setListViewEntries(listView: ListView, listViewItems: ArrayList<T>, newItems: List<T>) {
         setList(listViewItems, newItems)
         notifyOnChanged(listView)
     }
 
-    fun setOnCheckedChangeListener(widget: SwitchMaterial, callback: (value: Boolean) -> Unit) {
+    fun setOnCheckedChangeListener(widget: SwitchMaterial, callback: (View, Boolean) -> Unit)
+    {
         widget.setOnCheckedChangeListener { buttonView, isChecked ->
-            callback.invoke(isChecked)
+            callback.invoke(buttonView, isChecked)
         }
     }
 
@@ -95,7 +113,15 @@ class CommonWidgetServices {
 
     fun setOnItemClickListener(listView: ListView, callback: (View, Int) -> Unit) {
         listView.setOnItemClickListener { _: AdapterView<*>, view: View, position: Int, _: Long ->
-//            val item = listView.getItemAtPosition(position) as String
+            //            val item = listView.getItemAtPosition(position) as String
+            callback(view, position)
+        }
+    }
+
+    fun setOnItemLongClickListener(listView: ListView, callback: (View, Int) -> Boolean)
+    {
+        listView.setOnItemLongClickListener { _: AdapterView<*>, view: View, position: Int, _: Long ->
+            //                        val item = listView.getItemAtPosition(position) as String
             callback(view, position)
         }
     }
@@ -127,18 +153,19 @@ class CommonWidgetServices {
     }
 
     fun stringListAdapter(listView: ListView, view: View, contents: List<String>) {
-        listView.adapter = ArrayAdapter(view.context, android.R.layout.simple_list_item_1, contents)
+        listView.adapter = ArrayAdapter(view.context, R.layout.simple_list_item_1, contents)
     }
 
     fun stringListAdapter(spinner: Spinner, view: View, contents: List<String>) {
-        val spinnerAdapter = object : ArrayAdapter<String>(view.context, android.R.layout.simple_spinner_item, contents) {
+        val spinnerAdapter = object : ArrayAdapter<String>(view.context, R.layout.simple_spinner_item, contents)
+        {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val textView = super.getView(position, convertView, parent) as TextView
                 textView.ellipsize = null
                 return textView
             }
         }
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerAdapter.setDropDownViewResource(R.layout.simple_spinner_dropdown_item)
 
         spinner.adapter = spinnerAdapter
     }

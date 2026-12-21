@@ -4,7 +4,7 @@ import io.cucumber.datatable.DataTable
 import io.cucumber.java.Before
 import io.cucumber.java.en.Then
 import io.cucumber.java.en.When
-import quebec.virtualite.unirider.commons.android.utils.StepUtils.back
+import quebec.virtualite.commons.android.utils.StepUtils.back
 import quebec.virtualite.unirider.test.fragments.EditFragmentObject
 import quebec.virtualite.unirider.test.fragments.MainFragmentObject
 import quebec.virtualite.unirider.test.fragments.ViewFragmentObject

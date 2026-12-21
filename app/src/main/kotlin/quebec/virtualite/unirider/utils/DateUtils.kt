@@ -1,4 +1,4 @@
-package quebec.virtualite.commons.android.utils
+package quebec.virtualite.unirider.utils
 
 import java.lang.Integer.parseInt
 import java.time.LocalDateTime
